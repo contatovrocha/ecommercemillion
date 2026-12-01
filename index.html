@@ -463,6 +463,14 @@ h1,h2,h3,.h2,.hero h1,.logo,.pd-title,.stats b,.cred b,.res,.fq b,.q,.wk .n{font
 .lf .qz-lb{margin-top:14px}
 .lf .qz-q{font-weight:700!important;font-size:26px}
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2583336585513423');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2583336585513423&ev=PageView&noscript=1"></noscript>
+<!-- /Meta Pixel -->
 </head>
 <body>
 
@@ -773,7 +781,19 @@ if('IntersectionObserver' in window){new IntersectionObserver(function(e){hv=e[0
 
 <script>
 /* Leads salvos no Supabase (V8 OSS), tabela leads_ecommercemillion. WEBHOOK opcional (CRM, Zapier, Make...). */
-var QUIZ_CONFIG={SUPABASE_URL:'https://hmnhcinkmfwtutkbxejb.supabase.co',SUPABASE_KEY:'sb_publishable_U-B2cBm468M1lHoGZIzSnA_lmBsWe1S',TABLE:'leads_ecommercemillion',WEBHOOK:''};
+var QUIZ_CONFIG={SUPABASE_URL:'https://hmnhcinkmfwtutkbxejb.supabase.co',SUPABASE_KEY:'sb_publishable_U-B2cBm468M1lHoGZIzSnA_lmBsWe1S',TABLE:'leads_ecommercemillion',WEBHOOK:'',
+ /* reserva: só é usado se o banco recusar o lead (o envio normal ao CRM sai do banco) */
+ CRM_WEBHOOK:'https://falume.com.br/api/webhooks/lead/lf_08205c9572b1ee16e3643efb9e4932319955'};
+/* Atribuição: guarda as UTMs e IDs de clique da chegada (último toque 30 dias, primeiro toque 90 dias) */
+var EM_ATTR=(function(){var K=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','fbclid','gclid','gbraid','wbraid','ttclid','msclkid'];
+ function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+ function ck(n){var m=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?decodeURIComponent(m[1]):null}
+ var q=new URLSearchParams(location.search),cur={},has=false;K.forEach(function(k){var x=q.get(k);if(x){cur[k]=x.slice(0,300);has=true}});
+ var now=Date.now(),ref=document.referrer&&document.referrer.indexOf(location.host)<0?document.referrer:null;
+ if(has){cur.at=now;cur.landing_url=location.href.slice(0,1000);cur.referrer=ref;ls('em_attr_last',cur);var f=ls('em_attr_first');if(!f||now-f.at>90*864e5)ls('em_attr_first',cur)}
+ else if(ref&&!ls('em_attr_first'))ls('em_attr_first',{at:now,landing_url:location.href.slice(0,1000),referrer:ref});
+ return{get:function(){var l=has?cur:ls('em_attr_last');if(l&&now-l.at>30*864e5)l=null;
+   if(!l)l={landing_url:location.href.slice(0,1000),referrer:ref};return{last:l,first:ls('em_attr_first')}},cookie:ck}})();
 
 (function(){
 var m=document.getElementById('quiz'),f=document.getElementById('leadForm'),nb=document.getElementById('qzNext'),lastFocus=null,sent=false;
@@ -787,16 +807,25 @@ f.addEventListener('submit',function(e){e.preventDefault();if(sent)return;
  if(!v('lfVende')){err('Escolha onde você vende.');document.getElementById('lfVende').focus();return}
  if(!v('lfFat')){err('Escolha a sua faixa de faturamento.');document.getElementById('lfFat').focus();return}
  err('');sent=true;nb.disabled=true;nb.textContent='Enviando…';
- var u=new URLSearchParams(location.search),g=function(k){return u.get(k)||null};
- var row={nome:v('lfNome'),whatsapp:v('lfWpp'),vende:v('lfVende'),faturamento:v('lfFat'),evento:null,page:'lp01-diagnostico',utm_source:g('utm_source'),utm_medium:g('utm_medium'),utm_campaign:g('utm_campaign'),utm_content:g('utm_content'),utm_term:g('utm_term'),fbclid:g('fbclid'),gclid:g('gclid')};
+ var at=EM_ATTR.get(),t=at.last||{},g=function(k){return t[k]||null};
+ var row={nome:v('lfNome'),whatsapp:v('lfWpp'),vende:v('lfVende'),faturamento:v('lfFat'),evento:null,page:'lp01-diagnostico',
+  utm_source:g('utm_source'),utm_medium:g('utm_medium'),utm_campaign:g('utm_campaign'),utm_content:g('utm_content'),utm_term:g('utm_term'),utm_id:g('utm_id'),
+  fbclid:g('fbclid'),gclid:g('gclid'),gbraid:g('gbraid'),wbraid:g('wbraid'),ttclid:g('ttclid'),msclkid:g('msclkid'),
+  fbp:EM_ATTR.cookie('_fbp'),fbc:EM_ATTR.cookie('_fbc')||(t.fbclid?'fb.1.'+(t.at||Date.now())+'.'+t.fbclid:null),
+  landing_url:t.landing_url||location.href,referrer:t.referrer||document.referrer||null,
+  primeiro_toque:at.first||null,primeiro_toque_em:at.first&&at.first.at?new Date(at.first.at).toISOString():null};
  try{(window.dataLayer=window.dataLayer||[]).push({event:'form_submit',form_id:'leadForm',form_name:'lead-diagnostico',pagina:'lp01-diagnostico',vende:row.vende,faturamento:row.faturamento});window.dataLayer.push({event:'lead',pagina:'lp01-diagnostico'})}catch(x){}
- try{if(window.fbq)fbq('track','Lead',{content_name:'Diagnóstico Million'})}catch(x){}
+ var evId='lead-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);row.evento=evId;
+ try{if(window.fbq){var dg=row.whatsapp.replace(/\D/g,'');fbq('init','2583336585513423',{ph:(dg.length<=11?'55':'')+dg,fn:row.nome.split(' ')[0].toLowerCase(),country:'br'});
+  var cd={content_name:'Diagnóstico Million',content_category:row.faturamento,vende:row.vende,faturamento:row.faturamento,utm_campaign:row.utm_campaign||'',utm_content:row.utm_content||''};
+  fbq('track','Lead',cd,{eventID:evId});fbq('trackCustom','FormSubmit',cd,{eventID:evId+'-fs'})}}catch(x){}
  try{sessionStorage.setItem('em_lead',JSON.stringify({nome:row.nome,whatsapp:row.whatsapp,vende:row.vende,faturamento:row.faturamento}))}catch(x){}
  var done=false;function go(){if(done)return;done=true;location.href='obrigado.html'}
  var sends=[];
- try{sends.push(fetch(QUIZ_CONFIG.SUPABASE_URL+'/rest/v1/'+QUIZ_CONFIG.TABLE,{method:'POST',keepalive:true,headers:{'apikey':QUIZ_CONFIG.SUPABASE_KEY,'Authorization':'Bearer '+QUIZ_CONFIG.SUPABASE_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(row)}))}catch(x){}
+ var crm=function(){try{(window.dataLayer=window.dataLayer||[]).push({event:'lead_fallback_crm'});return fetch(QUIZ_CONFIG.CRM_WEBHOOK,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(Object.assign({name:row.nome,phone:row.whatsapp,source:'LP E-commerce Million'},row))}).catch(function(){})}catch(x){}};
+ try{sends.push(fetch(QUIZ_CONFIG.SUPABASE_URL+'/rest/v1/'+QUIZ_CONFIG.TABLE,{method:'POST',keepalive:true,headers:{'apikey':QUIZ_CONFIG.SUPABASE_KEY,'Authorization':'Bearer '+QUIZ_CONFIG.SUPABASE_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(row)}).then(function(r){if(!r.ok)return crm()},function(){return crm()}))}catch(x){crm()}
  if(QUIZ_CONFIG.WEBHOOK){try{sends.push(fetch(QUIZ_CONFIG.WEBHOOK,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(row)}))}catch(x){}}
- Promise.all(sends.map(function(p){return p.catch(function(){})})).then(go);setTimeout(go,2500)});
+ var t0=Date.now();Promise.all(sends.map(function(p){return p.catch(function(){})})).then(function(){setTimeout(go,Math.max(0,900-(Date.now()-t0)))});setTimeout(go,3000)});
 function open(){lastFocus=document.activeElement;m.hidden=false;document.documentElement.classList.add('qz-lock');requestAnimationFrame(function(){m.classList.add('on')});setTimeout(function(){document.getElementById('lfNome').focus()},80)}
 function close(){m.classList.remove('on');document.documentElement.classList.remove('qz-lock');setTimeout(function(){m.hidden=true},250);if(lastFocus)lastFocus.focus({preventScroll:true})}
 document.querySelectorAll('a[href="#form"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open()})});
