@@ -456,6 +456,12 @@ h1,h2,h3,.h2,.hero h1,.logo,.pd-title,.stats b,.cred b,.res,.fq b,.q,.wk .n{font
 .logo{white-space:nowrap}
 .tn-mid{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 @media (max-width:1280px){.tn-mid{display:none!important}}
+
+.lf select.qz-in{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#d4a64a 50%),linear-gradient(135deg,#d4a64a 50%,transparent 50%);background-position:calc(100% - 22px) 52%,calc(100% - 16px) 52%;background-size:6px 6px;background-repeat:no-repeat;padding-right:44px;color:var(--txt)}
+.lf select.qz-in option{background:#121110;color:#f5f2ea}
+.lf .qz-in{margin-top:0;padding:14px 16px}
+.lf .qz-lb{margin-top:14px}
+.lf .qz-q{font-weight:700!important;font-size:26px}
 </style>
 </head>
 <body>
@@ -623,7 +629,7 @@ h1,h2,h3,.h2,.hero h1,.logo,.pd-title,.stats b,.cred b,.res,.fq b,.q,.wk .n{font
     <h2 class="h2">Do formulário ao seu <span class="gold">plano de 4 semanas</span></h2>
     <p class="lead">Três passos simples entre você e o direcionamento certo para a sua conta.</p>
     <div class="steps3">
-      <div class="st"><div class="sn">I</div><h3>Você responde 4 perguntas</h3><p>Em 60 segundos você conta seu cenário: quanto vende, segmento e maior trava.</p></div>
+      <div class="st"><div class="sn">I</div><h3>Você preenche o formulário</h3><p>Em 1 minuto: nome, WhatsApp, onde você vende e sua faixa de faturamento.</p></div>
       <div class="st"><div class="sn">II</div><h3>O time analisa sua conta</h3><p>Os mentores da Ecommerce Million avaliam o que está segurando suas vendas.</p></div>
       <div class="st"><div class="sn">III</div><h3>Você recebe o direcionamento</h3><p>O time te chama no WhatsApp com o seu plano de 4 semanas e o próximo passo.</p></div>
     </div>
@@ -699,11 +705,11 @@ h1,h2,h3,.h2,.hero h1,.logo,.pd-title,.stats b,.cred b,.res,.fq b,.q,.wk .n{font
   <div class="wrap">
     <div class="center"><span class="eyebrow">Mentoria E-commerce Million</span></div>
     <h2 class="h2">Garanta sua vaga na <span class="gold">Mentoria E-commerce Million</span></h2>
-    <p class="lead">Responda algumas perguntas rápidas. O time do Fabrício analisa seu cenário e te chama no WhatsApp com o plano de 4 semanas e o próximo passo.</p>
+    <p class="lead">Preencha o formulário. O time do Fabrício analisa seu cenário e te chama no WhatsApp com o plano de 4 semanas e o próximo passo.</p>
     <div class="fbox quiz-intro">
       <div class="qi-list"><span>I · Seu cenário</span><span>II · Seu contato</span><span>III · Seu plano</span></div>
-      <p>São 6 perguntas rápidas, uma de cada vez. Leva menos de 1 minuto.</p>
-      <a class="btn" href="#form">Começar agora →</a>
+      <p>Só 4 campos: nome, WhatsApp, onde você vende e faturamento. Leva menos de 1 minuto.</p>
+      <a class="btn" href="#form">Quero aumentar minhas vendas →</a>
       <div class="seal-mini"><img src="assets/selo-garantia.svg" alt=""><span>Seus dados estão seguros · não enviamos spam</span></div>
     </div>
   </div>
@@ -728,7 +734,7 @@ h1,h2,h3,.h2,.hero h1,.logo,.pd-title,.stats b,.cred b,.res,.fq b,.q,.wk .n{font
 <div class="final">
   <div class="wrap">
     <h2>Daqui a 4 semanas, sua conta pode estar <span class="gold">no mesmo lugar ou escalando.</span></h2>
-    <p class="lead">Responda 4 perguntas e receba o direcionamento do time do Fabrício no seu WhatsApp.</p>
+    <p class="lead">Preencha o formulário e receba o direcionamento do time do Fabrício no seu WhatsApp.</p>
     <a class="btn" href="#form">Quero aumentar minhas vendas →</a>
     <div class="micro" style="justify-content:center"><span>Leva 60 segundos</span><span>Retorno em até 24h</span></div>
   </div>
@@ -744,15 +750,24 @@ if('IntersectionObserver' in window){new IntersectionObserver(function(e){hv=e[0
 </script>
 
 <!-- QUIZ MODAL -->
-<div class="qz" id="quiz" role="dialog" aria-modal="true" aria-labelledby="qzTitle" hidden>
+<div class="qz" id="quiz" role="dialog" aria-modal="true" aria-labelledby="lfTitle" hidden>
   <div class="qz-box">
-    <div class="qz-head">
-      <button class="qz-back" id="qzBack" type="button" aria-label="Voltar">← Voltar</button>
-      <span class="qz-count" id="qzCount"></span>
-      <button class="qz-close" id="qzClose" type="button" aria-label="Fechar">✕</button>
-    </div>
-    <div class="qz-bar"><i id="qzBar"></i></div>
-    <div class="qz-body" id="qzBody"></div>
+    <div class="qz-head"><span class="qz-count">Mentoria E-commerce Million</span><button class="qz-close" id="qzClose" type="button" aria-label="Fechar">✕</button></div>
+    <form id="leadForm" name="lead-mentoria" class="lf" action="obrigado.html" method="get" novalidate>
+      <h3 class="qz-q" id="lfTitle">Garanta sua vaga na mentoria</h3>
+      <p class="qz-sub">Preencha e o time do Fabrício te chama no WhatsApp.</p>
+      <label class="qz-lb" for="lfNome">Nome</label>
+      <input class="qz-in" id="lfNome" name="nome" type="text" autocomplete="name" placeholder="Seu nome" required>
+      <label class="qz-lb" for="lfWpp">WhatsApp com DDD</label>
+      <input class="qz-in" id="lfWpp" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(11) 99999-9999" required>
+      <label class="qz-lb" for="lfVende">Onde você vende?</label>
+      <select class="qz-in" id="lfVende" name="vende" required><option value="">Selecione</option><option>Mercado Livre</option><option>Shopee</option><option>Mercado Livre e Shopee</option><option>Outro marketplace ou loja própria</option><option>Ainda não vendo</option></select>
+      <label class="qz-lb" for="lfFat">Faixa de faturamento mensal</label>
+      <select class="qz-in" id="lfFat" name="faturamento" required><option value="">Selecione</option><option>Ainda não faturo</option><option>Até R$ 10 mil</option><option>De R$ 10 mil a R$ 50 mil</option><option>De R$ 50 mil a R$ 100 mil</option><option>De R$ 100 mil a R$ 300 mil</option><option>Acima de R$ 300 mil</option></select>
+      <div class="qz-err" id="qzErr" role="alert"></div>
+      <button class="btn qz-next" id="qzNext" type="submit">Enviar agora mesmo →</button>
+      <p class="qz-hint">🔒 Seus dados ficam protegidos e são usados apenas para o time falar com você sobre a mentoria.</p>
+    </form>
   </div>
 </div>
 
@@ -761,63 +776,31 @@ if('IntersectionObserver' in window){new IntersectionObserver(function(e){hv=e[0
 var QUIZ_CONFIG={SUPABASE_URL:'https://hmnhcinkmfwtutkbxejb.supabase.co',SUPABASE_KEY:'sb_publishable_U-B2cBm468M1lHoGZIzSnA_lmBsWe1S',TABLE:'leads_ecommercemillion',WEBHOOK:''};
 
 (function(){
-var Q=[
- {id:'vende',t:'Você já vende no Mercado Livre ou na Shopee?',type:'choice',o:['Sim, no Mercado Livre','Sim, na Shopee','Sim, nos dois','Ainda não vendo']},
- {id:'segmento',t:'Qual é o seu segmento?',type:'choice',o:['Autopeças','Casa e decoração','Eletrônicos e acessórios','Moda e calçados','Beleza e saúde','Outro segmento']},
- {id:'fornecedor',t:'Você já tem fornecedor ou estoque pronto?',type:'choice',o:['Sim, já tenho','Estou negociando','Ainda não tenho']},
- {id:'trava',t:'Qual é a sua maior trava hoje?',type:'choice',o:['Vendas paradas, não saem do lugar','Ads caro, queimando dinheiro','Reputação amarela ou laranja','Margem baixa, vendo e não lucro','Anúncios que não convertem','Operação e envios no caos']},
- {id:'trava_det',t:'Quer contar um pouco mais sobre essa trava?',sub:'Opcional. Ajuda o time a chegar com o direcionamento certo.',type:'textarea',ph:'Ex.: vendo bem há 6 meses, mas o faturamento parou em...',opt:true},
- {id:'contato',t:'Último passo: seu nome e WhatsApp',sub:'É por aqui que o time vai falar com você sobre a mentoria.',type:'contato',last:true}
-];
-var A={},i=0,m=document.getElementById('quiz'),body=document.getElementById('qzBody'),bar=document.getElementById('qzBar'),cnt=document.getElementById('qzCount'),back=document.getElementById('qzBack'),lastFocus=null;
-function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var m=document.getElementById('quiz'),f=document.getElementById('leadForm'),nb=document.getElementById('qzNext'),lastFocus=null,sent=false;
 function maskTel(v){v=v.replace(/\D/g,'').slice(0,11);if(v.length>10)return'('+v.slice(0,2)+') '+v.slice(2,7)+'-'+v.slice(7);if(v.length>6)return'('+v.slice(0,2)+') '+v.slice(2,6)+'-'+v.slice(6);if(v.length>2)return'('+v.slice(0,2)+') '+v.slice(2);return v.length?'('+v:v}
-function render(){
- var q=Q[i];bar.style.width=((i)/Q.length*100)+'%';cnt.textContent='Pergunta '+(i+1)+' de '+Q.length;back.style.visibility=i?'visible':'hidden';
- var t=esc(q.t).replace('{nome}',esc((A.nome||'').split(' ')[0]));
- var h='<h3 class="qz-q" id="qzTitle">'+t+'</h3>'+(q.sub?'<p class="qz-sub">'+esc(q.sub)+'</p>':'');
- if(q.type==='choice'){h+='<div class="qz-opts">'+q.o.map(function(o,k){return'<button type="button" class="qz-opt'+(A[q.id]===o?' sel':'')+'" data-v="'+esc(o)+'"><span>'+String.fromCharCode(65+k)+'</span>'+esc(o)+'</button>'}).join('')+'</div>'}
-
- else if(q.type!=='contato'){var tag=q.type==='textarea'?'textarea':'input';h+='<'+tag+' class="qz-in" id="qzIn" '+(tag==='input'?'type="'+(q.type==='tel'?'tel':'text')+'" inputmode="'+(q.type==='tel'?'numeric':'text')+'" autocomplete="'+(q.auto||'off')+'"':'rows="4"')+' placeholder="'+esc(q.ph||'')+'">'+(tag==='textarea'?esc(A[q.id]||''):'')+(tag==='input'?'':'</textarea>')+'<div class="qz-err" id="qzErr"></div><button type="button" class="btn qz-next" id="qzNext">'+(q.last?'Enviar agora mesmo →':(q.opt?'Continuar (ou pular) →':'Continuar →'))+'</button>'+(q.last?'<p class="qz-hint">🔒 Seus dados ficam protegidos e são usados apenas para o time falar com você sobre a mentoria.</p>':'<p class="qz-hint">ou pressione Enter ↵</p>')}
- if(q.type==='contato'){h+='<label class="qz-lb" for="qzNome">Nome</label><input class="qz-in" id="qzNome" type="text" autocomplete="name" placeholder="Seu nome">'+
-  '<label class="qz-lb" for="qzIn">WhatsApp com DDD</label><input class="qz-in" id="qzIn" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(11) 99999-9999">'+
-  '<div class="qz-err" id="qzErr"></div><button class="btn qz-next" id="qzNext" type="button">Enviar agora mesmo →</button><p class="qz-hint">🔒 Seus dados ficam protegidos e são usados apenas para o time falar com você sobre a mentoria.</p>'}
- body.innerHTML='<div class="qz-step">'+h+'</div>';
- if(q.type==='contato'){var nm=document.getElementById('qzNome'),wp=document.getElementById('qzIn');nm.value=A.nome||'';wp.value=A.whatsapp||'';
-  wp.addEventListener('input',function(){wp.value=maskTel(wp.value)});
-  [nm,wp].forEach(function(el){el.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();if(el===nm)wp.focus();else next()}})});
-  setTimeout(function(){nm.focus()},60);document.getElementById('qzNext').onclick=next;return}
- var inp=document.getElementById('qzIn');
- if(inp){if(inp.tagName==='INPUT')inp.value=A[q.id]||'';if(q.type==='tel')inp.addEventListener('input',function(){inp.value=maskTel(inp.value)});
-  inp.addEventListener('keydown',function(e){if(e.key==='Enter'&&(inp.tagName==='INPUT'||!e.shiftKey)){e.preventDefault();next()}});setTimeout(function(){inp.focus()},60);
-  document.getElementById('qzNext').onclick=next}
- body.querySelectorAll('.qz-opt').forEach(function(b){b.onclick=function(){A[q.id]=b.getAttribute('data-v');body.querySelectorAll('.qz-opt').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');setTimeout(function(){go(1)},260)}});
- if(!inp){var f=body.querySelector('.qz-opt,.qz-check input');if(f)setTimeout(function(){f.focus({preventScroll:true})},60)}
-}
-function err(t){var e=document.getElementById('qzErr');if(e)e.textContent=t}
-function next(){var q=Q[i],v=(document.getElementById('qzIn').value||'').trim();
- if(q.type==='contato'){var nv=(document.getElementById('qzNome').value||'').trim();if(nv.length<2)return err('Digite seu nome.');if(v.replace(/\D/g,'').length<10)return err('Digite o WhatsApp com DDD.');A.nome=nv;A.whatsapp=v;return submit()}
- if(!q.opt&&!v)return err('Preencha para continuar.');
- if(q.type==='tel'&&v.replace(/\D/g,'').length<10)return err('Digite o WhatsApp com DDD.');
- if(q.id==='nome'&&v.length<2)return err('Digite seu nome.');
- A[q.id]=v;if(q.last)return submit();go(1)}
-function go(d){i=Math.max(0,Math.min(Q.length-1,i+d));render()}
-function submit(){
+var wp=document.getElementById('lfWpp');wp.addEventListener('input',function(){wp.value=maskTel(wp.value)});
+function err(t){document.getElementById('qzErr').textContent=t}
+f.addEventListener('submit',function(e){e.preventDefault();if(sent)return;
+ var v=function(id){return (document.getElementById(id).value||'').trim()};
+ if(v('lfNome').length<2){err('Digite seu nome.');document.getElementById('lfNome').focus();return}
+ if(v('lfWpp').replace(/\D/g,'').length<10){err('Digite o WhatsApp com DDD.');wp.focus();return}
+ if(!v('lfVende')){err('Escolha onde você vende.');document.getElementById('lfVende').focus();return}
+ if(!v('lfFat')){err('Escolha a sua faixa de faturamento.');document.getElementById('lfFat').focus();return}
+ err('');sent=true;nb.disabled=true;nb.textContent='Enviando…';
  var u=new URLSearchParams(location.search),g=function(k){return u.get(k)||null};
- var row={nome:A.nome||null,whatsapp:A.whatsapp||null,vende:A.vende||null,segmento:A.segmento||null,fornecedor:A.fornecedor||null,trava:A.trava||null,trava_detalhe:A.trava_det||null,evento:null,page:'lp01-guia-estrategico',utm_source:g('utm_source'),utm_medium:g('utm_medium'),utm_campaign:g('utm_campaign'),utm_content:g('utm_content'),utm_term:g('utm_term'),fbclid:g('fbclid'),gclid:g('gclid')};
- try{(window.dataLayer=window.dataLayer||[]).push({event:'lead',pagina:'lp01-guia-estrategico',segmento:row.segmento})}catch(e){}
- try{if(window.fbq)fbq('track','Lead')}catch(e){}
- try{sessionStorage.setItem('em_lead',JSON.stringify({nome:row.nome,whatsapp:row.whatsapp}))}catch(e){}
- var nb=document.getElementById('qzNext');if(nb){nb.disabled=true;nb.textContent='Enviando…'}
+ var row={nome:v('lfNome'),whatsapp:v('lfWpp'),vende:v('lfVende'),faturamento:v('lfFat'),evento:null,page:'lp01-mentoria',utm_source:g('utm_source'),utm_medium:g('utm_medium'),utm_campaign:g('utm_campaign'),utm_content:g('utm_content'),utm_term:g('utm_term'),fbclid:g('fbclid'),gclid:g('gclid')};
+ try{(window.dataLayer=window.dataLayer||[]).push({event:'form_submit',form_id:'leadForm',form_name:'lead-mentoria',pagina:'lp01-mentoria',vende:row.vende,faturamento:row.faturamento});window.dataLayer.push({event:'lead',pagina:'lp01-mentoria'})}catch(x){}
+ try{if(window.fbq)fbq('track','Lead',{content_name:'Mentoria E-commerce Million'})}catch(x){}
+ try{sessionStorage.setItem('em_lead',JSON.stringify({nome:row.nome,whatsapp:row.whatsapp,vende:row.vende,faturamento:row.faturamento}))}catch(x){}
  var done=false;function go(){if(done)return;done=true;location.href='obrigado.html'}
  var sends=[];
- try{sends.push(fetch(QUIZ_CONFIG.SUPABASE_URL+'/rest/v1/'+QUIZ_CONFIG.TABLE,{method:'POST',keepalive:true,headers:{'apikey':QUIZ_CONFIG.SUPABASE_em_lead,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(row)}))}catch(e){}
- if(QUIZ_CONFIG.WEBHOOK){try{sends.push(fetch(QUIZ_CONFIG.WEBHOOK,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(row)}))}catch(e){}}
- Promise.all(sends.map(function(p){return p.catch(function(){})})).then(go);setTimeout(go,2500)}
-function open(){lastFocus=document.activeElement;m.hidden=false;document.documentElement.classList.add('qz-lock');requestAnimationFrame(function(){m.classList.add('on')});render()}
+ try{sends.push(fetch(QUIZ_CONFIG.SUPABASE_URL+'/rest/v1/'+QUIZ_CONFIG.TABLE,{method:'POST',keepalive:true,headers:{'apikey':QUIZ_CONFIG.SUPABASE_KEY,'Authorization':'Bearer '+QUIZ_CONFIG.SUPABASE_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(row)}))}catch(x){}
+ if(QUIZ_CONFIG.WEBHOOK){try{sends.push(fetch(QUIZ_CONFIG.WEBHOOK,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(row)}))}catch(x){}}
+ Promise.all(sends.map(function(p){return p.catch(function(){})})).then(go);setTimeout(go,2500)});
+function open(){lastFocus=document.activeElement;m.hidden=false;document.documentElement.classList.add('qz-lock');requestAnimationFrame(function(){m.classList.add('on')});setTimeout(function(){document.getElementById('lfNome').focus()},80)}
 function close(){m.classList.remove('on');document.documentElement.classList.remove('qz-lock');setTimeout(function(){m.hidden=true},250);if(lastFocus)lastFocus.focus({preventScroll:true})}
 document.querySelectorAll('a[href="#form"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open()})});
-back.onclick=function(){go(-1)};document.getElementById('qzClose').onclick=close;
+document.getElementById('qzClose').onclick=close;
 m.addEventListener('click',function(e){if(e.target===m)close()});
 document.addEventListener('keydown',function(e){if(!m.hidden&&e.key==='Escape')close()});
 })();
