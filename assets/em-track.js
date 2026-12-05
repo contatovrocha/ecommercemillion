@@ -19,7 +19,7 @@
    var c=(typeof n.className==='string'?n.className.trim().split(/\s+/).slice(0,2).join('.'):'');p.unshift(t+(c?'.'+c:''));n=n.parentElement;i++}return p.join('>').slice(0,160)}
  send({tipo:'pv'});
  document.addEventListener('click',function(e){var t=e.target.closest('a,button,input,select,label,[role=button],[onclick]')||e.target;
-  var txt=(t.innerText||t.value||t.getAttribute('aria-label')||'').replace(/\s+/g,' ').trim().slice(0,120);
+  var fld=/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName);var txt=fld?(t.getAttribute('aria-label')||t.name||t.id||'campo'):(t.innerText||t.getAttribute('aria-label')||'');txt=String(txt).replace(/\s+/g,' ').trim().slice(0,120);
   send({tipo:'click',x:+(e.pageX/document.documentElement.clientWidth).toFixed(4),y:Math.round(e.pageY),el:sel(t),txt:txt})},true);
  function sc(){var p=Math.min(100,Math.round((scrollY+innerHeight)/dh()*100));if(p>maxS)maxS=p;
   [25,50,75,100].forEach(function(m){if(maxS>=(m===100?95:m)&&!mark[m]){mark[m]=1;send({tipo:'scroll',scroll:m})}})}

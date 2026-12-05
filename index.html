@@ -489,6 +489,9 @@ h1,h2,h3,.h2,.hero h1,.logo,.pd-title,.stats b,.cred b,.res,.fq b,.q,.wk .n{font
 @media(max-width:820px){.d1{padding-top:0}.d1-photo{order:-1;max-width:none;margin:0 -24px}
  .d1-photo img{border-radius:0;box-shadow:none;aspect-ratio:390/440;object-position:50% 8%;-webkit-mask-image:linear-gradient(#000 62%,transparent 98%);mask-image:linear-gradient(#000 62%,transparent 98%)}
  .d1-txt{position:relative;z-index:1;margin-top:-92px}}
+@media(max-width:820px){.d1-txt{display:flex;flex-direction:column;align-items:center;margin-top:-70px}.d1-btn{order:3;margin:2px auto 22px}.d1-cards{order:4}
+ .d1-photo img{aspect-ratio:390/300;object-position:50% 6%}.d1 h1{font-size:25px;line-height:1.32;margin:10px auto 8px}.d1 p{font-size:14px;line-height:1.5;margin-bottom:16px}.d1-pill{padding:7px 14px;font-size:13px}}
+@media(max-width:600px){.d1-btn{font-size:14px;letter-spacing:.06em;white-space:nowrap;padding:17px 12px}}
 </style>
 <!-- Meta Pixel -->
 <script>
@@ -516,7 +519,7 @@ fbq('track','PageView');
       <h1>Aumente seu faturamento no Mercado Livre em 4 semanas</h1>
       <p>O Diagnóstico Million é o passo a passo completo para organizar a conta, acertar anúncios, melhorar a conversão e escalar vendas com consistência. <b>Pare agora de ficar na tentativa e erro!</b></p>
       <ul class="d1-cards"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="url(#d1g)"/><path d="M7 12.4l3.2 3.2L17 8.8" fill="none" stroke="#1a1205" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Melhore seu tempo de entrega<br>(Venda mais por ser rápido)</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="url(#d1g)"/><path d="M7 12.4l3.2 3.2L17 8.8" fill="none" stroke="#1a1205" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Domine a publicidade no Mercado Livre<br>(Deixe o medo de investir em Ads para trás)</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="url(#d1g)"/><path d="M7 12.4l3.2 3.2L17 8.8" fill="none" stroke="#1a1205" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Estratégias para vender mais<br>com os mesmos produtos</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="url(#d1g)"/><path d="M7 12.4l3.2 3.2L17 8.8" fill="none" stroke="#1a1205" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Lucre mais usando a central de promoções<br>(Estratégia correta de precificação)</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="url(#d1g)"/><path d="M7 12.4l3.2 3.2L17 8.8" fill="none" stroke="#1a1205" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Conquiste sua reputação na cor<br>verde em 15 dias</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="url(#d1g)"/><path d="M7 12.4l3.2 3.2L17 8.8" fill="none" stroke="#1a1205" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Anúncios que convertem<br>(Títulos, fotos e fichas que vendem)</span></li></ul>
-      <a class="btn d1-btn" id="heroCta" href="#form">Quero meu diagnóstico →</a>
+      <a class="btn d1-btn" id="heroCta" href="#form">Quero aumentar minhas vendas →</a>
     </div>
     <div class="d1-photo"><img src="assets/bio.jpg" width="400" height="645" alt="Fabrício, fundador da E-commerce Million" fetchpriority="high"></div>
   </div>
@@ -751,14 +754,14 @@ if('IntersectionObserver' in window){new IntersectionObserver(function(e){hv=e[0
     <form id="leadForm" name="lead-diagnostico" class="lf" action="obrigado.html" method="get" novalidate>
       <h3 class="qz-q" id="lfTitle">Garanta seu Diagnóstico Million</h3>
       <p class="qz-sub">Preencha e o time do Fabrício te chama no WhatsApp.</p>
-      <label class="qz-lb" for="lfNome">Nome</label>
-      <input class="qz-in" id="lfNome" name="nome" type="text" autocomplete="name" placeholder="Seu nome" required>
-      <label class="qz-lb" for="lfWpp">WhatsApp com DDD</label>
-      <input class="qz-in" id="lfWpp" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(11) 99999-9999" required>
       <label class="qz-lb" for="lfVende">Onde você vende?</label>
       <select class="qz-in" id="lfVende" name="vende" required><option value="">Selecione</option><option>Mercado Livre</option><option>Shopee</option><option>Mercado Livre e Shopee</option><option>Outro marketplace ou loja própria</option><option>Ainda não vendo</option></select>
       <label class="qz-lb" for="lfFat">Faixa de faturamento mensal</label>
       <select class="qz-in" id="lfFat" name="faturamento" required><option value="">Selecione</option><option>Ainda não faturo</option><option>Até R$ 10 mil</option><option>De R$ 10 mil a R$ 50 mil</option><option>De R$ 50 mil a R$ 100 mil</option><option>De R$ 100 mil a R$ 300 mil</option><option>Acima de R$ 300 mil</option></select>
+      <label class="qz-lb" for="lfNome">Nome</label>
+      <input class="qz-in" id="lfNome" name="nome" type="text" autocomplete="name" placeholder="Seu nome" required>
+      <label class="qz-lb" for="lfWpp">WhatsApp com DDD</label>
+      <input class="qz-in" id="lfWpp" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(11) 99999-9999" required>
       <div class="qz-err" id="qzErr" role="alert"></div>
       <button class="btn qz-next" id="qzNext" type="submit">Enviar agora mesmo →</button>
       <p class="qz-hint">🔒 Seus dados ficam protegidos e são usados apenas para o time falar com você sobre o seu diagnóstico.</p>
@@ -784,15 +787,17 @@ var EM_ATTR=(function(){var K=['utm_source','utm_medium','utm_campaign','utm_con
 
 (function(){
 var m=document.getElementById('quiz'),f=document.getElementById('leadForm'),nb=document.getElementById('qzNext'),lastFocus=null,sent=false;
-function maskTel(v){v=v.replace(/\D/g,'').slice(0,11);if(v.length>10)return'('+v.slice(0,2)+') '+v.slice(2,7)+'-'+v.slice(7);if(v.length>6)return'('+v.slice(0,2)+') '+v.slice(2,6)+'-'+v.slice(6);if(v.length>2)return'('+v.slice(0,2)+') '+v.slice(2);return v.length?'('+v:v}
-var wp=document.getElementById('lfWpp');wp.addEventListener('input',function(){wp.value=maskTel(wp.value)});
+function digTel(v){var d=String(v||'').replace(/\D/g,'');if(d.length>11&&d.indexOf('55')===0)d=d.slice(2);if(d.length>11&&d.charAt(0)==='0')d=d.slice(1);return d.slice(0,11)}
+function telOk(v){var d=digTel(v);return (d.length===11&&d.charAt(2)==='9'||d.length===10)&&+d.slice(0,2)>=11}
+function maskTel(v){v=digTel(v);if(v.length>10)return'('+v.slice(0,2)+') '+v.slice(2,7)+'-'+v.slice(7);if(v.length>6)return'('+v.slice(0,2)+') '+v.slice(2,6)+'-'+v.slice(6);if(v.length>2)return'('+v.slice(0,2)+') '+v.slice(2);return v.length?'('+v:v}
+var wp=document.getElementById('lfWpp');wp.addEventListener('input',function(){var raw=wp.value.replace(/\D/g,'');wp.value=maskTel(raw.length>11?raw:wp.value)});wp.setAttribute('maxlength','19');
 function err(t){document.getElementById('qzErr').textContent=t}
 f.addEventListener('submit',function(e){e.preventDefault();if(sent)return;
  var v=function(id){return (document.getElementById(id).value||'').trim()};
- if(v('lfNome').length<2){err('Digite seu nome.');document.getElementById('lfNome').focus();return}
- if(v('lfWpp').replace(/\D/g,'').length<10){err('Digite o WhatsApp com DDD.');wp.focus();return}
  if(!v('lfVende')){err('Escolha onde você vende.');document.getElementById('lfVende').focus();return}
  if(!v('lfFat')){err('Escolha a sua faixa de faturamento.');document.getElementById('lfFat').focus();return}
+ if(v('lfNome').length<2){err('Digite seu nome.');document.getElementById('lfNome').focus();return}
+ if(!telOk(v('lfWpp'))){err('Digite o WhatsApp com DDD, por exemplo (11) 99999-9999.');wp.focus();return}
  err('');sent=true;nb.disabled=true;nb.textContent='Enviando…';
  var at=EM_ATTR.get(),t=at.last||{},g=function(k){return t[k]||null};
  var row={nome:v('lfNome'),whatsapp:v('lfWpp'),vende:v('lfVende'),faturamento:v('lfFat'),evento:null,page:'lp01-diagnostico',
@@ -813,8 +818,21 @@ f.addEventListener('submit',function(e){e.preventDefault();if(sent)return;
  try{sends.push(fetch(QUIZ_CONFIG.SUPABASE_URL+'/rest/v1/'+QUIZ_CONFIG.TABLE,{method:'POST',keepalive:true,headers:{'apikey':QUIZ_CONFIG.SUPABASE_KEY,'Authorization':'Bearer '+QUIZ_CONFIG.SUPABASE_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(row)}).then(function(r){if(!r.ok)return crm()},function(){return crm()}))}catch(x){crm()}
  if(QUIZ_CONFIG.WEBHOOK){try{sends.push(fetch(QUIZ_CONFIG.WEBHOOK,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(row)}))}catch(x){}}
  var t0=Date.now();Promise.all(sends.map(function(p){return p.catch(function(){})})).then(function(){setTimeout(go,Math.max(0,900-(Date.now()-t0)))});setTimeout(go,3000)});
-function open(){lastFocus=document.activeElement;m.hidden=false;document.documentElement.classList.add('qz-lock');requestAnimationFrame(function(){m.classList.add('on')});setTimeout(function(){document.getElementById('lfNome').focus()},80)}
-function close(){m.classList.remove('on');document.documentElement.classList.remove('qz-lock');setTimeout(function(){m.hidden=true},250);if(lastFocus)lastFocus.focus({preventScroll:true})}
+
+/* Lead parcial: WhatsApp válido e a pessoa fechou ou saiu sem enviar -> vai para o banco/CRM marcado como parcial */
+var partSent=false;
+function partial(){if(sent||partSent)return;var g2=function(id){return (document.getElementById(id).value||'').trim()};
+ if(!telOk(g2('lfWpp')))return;partSent=true;
+ var at=EM_ATTR.get(),t=at.last||{},g=function(k){return t[k]||null};
+ var row={nome:g2('lfNome')||'(não informou o nome)',whatsapp:maskTel(g2('lfWpp')),vende:g2('lfVende')||null,faturamento:g2('lfFat')||null,page:'lp01-parcial',
+  evento:'parcial-'+Date.now(),utm_source:g('utm_source'),utm_medium:g('utm_medium'),utm_campaign:g('utm_campaign'),utm_content:g('utm_content'),utm_term:g('utm_term'),utm_id:g('utm_id'),
+  fbclid:g('fbclid'),fbp:EM_ATTR.cookie('_fbp'),fbc:EM_ATTR.cookie('_fbc')||(t.fbclid?'fb.1.'+(t.at||Date.now())+'.'+t.fbclid:null),
+  landing_url:t.landing_url||location.href,referrer:t.referrer||document.referrer||null,primeiro_toque:at.first||null,primeiro_toque_em:at.first&&at.first.at?new Date(at.first.at).toISOString():null};
+ try{fetch(QUIZ_CONFIG.SUPABASE_URL+'/rest/v1/'+QUIZ_CONFIG.TABLE,{method:'POST',keepalive:true,headers:{'apikey':QUIZ_CONFIG.SUPABASE_KEY,'Authorization':'Bearer '+QUIZ_CONFIG.SUPABASE_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(row)}).catch(function(){})}catch(x){}}
+wp.addEventListener('blur',function(){if(telOk(wp.value))setTimeout(function(){if(m.hidden||document.visibilityState==='hidden')partial()},0)});
+addEventListener('pagehide',partial);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')partial()});
+function open(){lastFocus=document.activeElement;m.hidden=false;document.documentElement.classList.add('qz-lock');requestAnimationFrame(function(){m.classList.add('on')});setTimeout(function(){document.getElementById('lfVende').focus({preventScroll:true})},80)}
+function close(){partial();m.classList.remove('on');document.documentElement.classList.remove('qz-lock');setTimeout(function(){m.hidden=true},250);if(lastFocus)lastFocus.focus({preventScroll:true})}
 document.querySelectorAll('a[href="#form"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open()})});
 document.getElementById('qzClose').onclick=close;
 m.addEventListener('click',function(e){if(e.target===m)close()});
