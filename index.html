@@ -525,6 +525,43 @@ h1,h2,h3,.h2,.hero h1,.logo,.pd-title,.stats b,.cred b,.res,.fq b,.q,.wk .n{font
  .vh-list{padding:28px 0 0;max-width:600px}.vh-list li{font-size:16px}
 }
 .vh h1{font-family:'DM Sans',sans-serif!important;font-weight:800!important;letter-spacing:-.3px!important}
+
+/* botão flutuando com feixe de brilho */
+.vh-cta{position:relative;overflow:hidden;animation:vhFloat 2.8s ease-in-out infinite,vhPulse 1.8s ease-out infinite;will-change:transform}
+.vh-cta::after{content:"";position:absolute;top:-20%;left:-60%;width:38%;height:140%;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.0) 20%,rgba(255,255,255,.75) 50%,rgba(255,255,255,0) 80%,transparent 100%);transform:skewX(-20deg);animation:vhShine 2.8s ease-in-out infinite;pointer-events:none}
+@keyframes vhFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes vhPulse{0%{box-shadow:0 12px 34px -8px rgba(227,176,75,.6),0 0 0 0 rgba(242,199,106,.55)}70%{box-shadow:0 12px 34px -8px rgba(227,176,75,.6),0 0 0 16px rgba(242,199,106,0)}100%{box-shadow:0 12px 34px -8px rgba(227,176,75,.6),0 0 0 0 rgba(242,199,106,0)}}
+.vh-cta{overflow:visible}.vh-cta .vh-shine{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.vh-cta::after{display:none}.vh-shine::after{content:"";position:absolute;top:-20%;left:-60%;width:38%;height:140%;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,0) 20%,rgba(255,255,255,.75) 50%,rgba(255,255,255,0) 80%,transparent 100%);transform:skewX(-20deg);animation:vhShine 2.8s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.vh-shine::after{animation:none}}
+@keyframes vhShine{0%{left:-60%}55%,100%{left:130%}}
+@media(prefers-reduced-motion:reduce){.vh-cta,.vh-cta::after{animation:none}}
+/* computador no modelo do print */
+@media(min-width:900px){
+ .vh{padding:0;min-height:640px;background:linear-gradient(90deg,#000 0%,#050302 38%,#2a1e08 62%,#6b5220 85%,#8c6c2c 100%)}
+ .vh-bg{left:auto;right:4%;top:-10px;font-size:300px;line-height:.85;-webkit-text-stroke:2px rgba(255,236,190,.10);color:rgba(255,236,190,.06);text-align:right}
+ .vh-in{max-width:1280px;grid-template-columns:1fr 1fr;gap:0;align-items:stretch;min-height:640px;padding:0 0 0 48px}
+ .vh-txt{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:48px 0}
+ .vh-logo{order:1}.vh h1{order:2}.vh-list{order:3}.vh-cta{order:4}.vh-foot{order:5}
+ .vh-tag{font-size:11px;padding:3px 12px 3px 16px}.vh-wm{font-size:40px;letter-spacing:-1px;margin-top:4px}
+ .vh h1{font-size:40px;line-height:1.2;padding:18px 0 0;max-width:640px}
+ .vh-list{padding:22px 0 0}.vh-list li{font-size:16px;margin-bottom:10px}
+ .vh-cta{margin:22px 0 0}
+ .vh-photo{order:2;height:auto;align-self:stretch;position:relative}
+ .vh-photo img{position:absolute;inset:0;height:100%;object-position:50% 10%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 26%,#000 100%),linear-gradient(#000 80%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,#000 26%,#000 100%);mix-blend-mode:normal}
+}
+
+@media(min-width:900px){
+ .vh-in{max-width:none;padding-left:max(48px,calc((100vw - 1112px)/2));grid-template-columns:1fr 46%}
+ .vh-photo img{-webkit-mask-image:radial-gradient(ellipse 62% 80% at 55% 42%,#000 50%,transparent 82%);mask-image:radial-gradient(ellipse 62% 80% at 55% 42%,#000 50%,transparent 82%);-webkit-mask-composite:initial}
+}
+/* botão fixo mais alto, flutuando */
+.sticky{bottom:40px!important;left:16px!important;right:16px!important;background:transparent!important;border:0!important;backdrop-filter:none!important;padding:0!important;transform:translateY(160%)}
+.sticky.show{transform:none}
+.sticky .btn{border-radius:99px!important;box-shadow:0 14px 34px -8px rgba(0,0,0,.8),0 0 0 0 rgba(242,199,106,.5);animation:vhPulse 1.8s ease-out infinite;position:relative;overflow:hidden}
+.sticky .btn::after{content:"";position:absolute;top:-20%;left:-60%;width:30%;height:140%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7) 50%,transparent);transform:skewX(-20deg);animation:vhShine 2.8s ease-in-out infinite;pointer-events:none}
+@media(max-width:600px){.sticky{bottom:40px!important}}
+@media(prefers-reduced-motion:reduce){.sticky .btn,.sticky .btn::after{animation:none}}
 </style>
 <!-- Meta Pixel -->
 <script>
@@ -551,7 +588,7 @@ fbq('track','PageView');
     <div class="vh-txt">
       <div class="vh-logo"><span class="vh-tag">MÉTODO</span><div class="vh-wm">E-COMMERCE <span>MILLION</span></div></div>
       <h1>Copie e cole o <em>Método DGE</em> que nos faz faturar <em>+R$100 mil</em> em até <em>4 semanas</em> no Mercado Livre e na Shopee.</h1>
-      <a class="vh-cta" id="heroCta" href="#form"><i class="vh-coin" aria-hidden="true">EM</i><span>Quero copiar o método e escalar minhas vendas!</span></a>
+      <a class="vh-cta" id="heroCta" href="#form"><i class="vh-coin" aria-hidden="true">EM</i><span>Quero copiar o método e escalar minhas vendas!</span><b class="vh-shine" aria-hidden="true"></b></a>
       <ul class="vh-list"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#e3b04b" stroke-width="1.8"/><path d="M7 12.4l3.2 3.2L17 8.8" fill="none" stroke="#e3b04b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Reputação verde em até 15 dias, com o passo a passo exato.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#e3b04b" stroke-width="1.8"/><path d="M7 12.4l3.2 3.2L17 8.8" fill="none" stroke="#e3b04b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Anúncios que vendem todo dia: título, foto e ficha que convertem.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#e3b04b" stroke-width="1.8"/><path d="M7 12.4l3.2 3.2L17 8.8" fill="none" stroke="#e3b04b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ads com lucro: cada real investido volta com margem.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#e3b04b" stroke-width="1.8"/><path d="M7 12.4l3.2 3.2L17 8.8" fill="none" stroke="#e3b04b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Funciona em qualquer nicho, com os produtos que você já vende.</span></li></ul>
       <p class="vh-foot">Esperar pra depois custa caro.</p>
     </div>
