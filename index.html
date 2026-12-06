@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <title>Diagnóstico Million · Aumente suas vendas em 4 semanas</title>
 <meta name="description" content="Diagnóstico Million: o plano de 4 semanas para aumentar as vendas do seu e-commerce no Mercado Livre, com o método do Fabrício.">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700&family=DM+Sans:wght@400;500;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#07070a; --bg2:#0e0d0b; --card:#14120f; --line:#2a251c;
@@ -493,6 +493,38 @@ h1,h2,h3,.h2,.hero h1,.logo,.pd-title,.stats b,.cred b,.res,.fq b,.q,.wk .n{font
  .d1-photo img{aspect-ratio:390/300;object-position:50% 6%}.d1 h1{font-size:25px;line-height:1.32;margin:10px auto 8px}.d1 p{font-size:14px;line-height:1.5;margin-bottom:16px}.d1-pill{padding:7px 14px;font-size:13px}}
 @media(max-width:600px){.d1-btn{font-size:14px;letter-spacing:.06em;white-space:nowrap;padding:17px 12px}}
 .fq-q{all:unset;display:block;width:100%;cursor:pointer;box-sizing:border-box}.fq-q:focus-visible{outline:2px solid var(--gold);outline-offset:6px;border-radius:4px}.fq p{display:none}.fq.open p{display:block}
+
+/* HERO modelo LP validada */
+.vh{position:relative;overflow:hidden;background:radial-gradient(120% 60% at 30% 0%,#3a2a0c 0%,#120c03 45%,#000 70%);padding:0 0 34px;font-family:'DM Sans',Figtree,sans-serif}
+.vh-bg{position:absolute;left:-18px;top:6px;font:900 150px/.9 Montserrat,sans-serif;color:transparent;-webkit-text-stroke:1.5px rgba(227,176,75,.16);letter-spacing:-4px;pointer-events:none}
+.vh-in{position:relative;max-width:1180px;margin:0 auto}
+.vh-photo{position:relative;width:320px;height:300px;margin:0 auto;overflow:hidden}
+.vh-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 4%;-webkit-mask-image:radial-gradient(ellipse 62% 80% at 50% 32%,#000 55%,transparent 82%);mask-image:radial-gradient(ellipse 62% 80% at 50% 32%,#000 55%,transparent 82%)}
+.vh-txt{position:relative;z-index:2;text-align:center}
+.vh-logo{margin-top:-46px}
+.vh-tag{display:inline-block;background:linear-gradient(180deg,#f6dc95,#c9973f);color:#1a1205;font:800 10px 'DM Sans',sans-serif;letter-spacing:.4em;padding:3px 10px 3px 14px;border-radius:99px}
+.vh-wm{font:900 22px/1.05 Montserrat,sans-serif;letter-spacing:-.5px;margin-top:3px;color:#fff;text-shadow:0 4px 14px rgba(0,0,0,.8)}
+.vh-wm span{background:linear-gradient(180deg,#fff1c2,#e3b04b 55%,#a8742c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vh h1{font:800 28px/1.24 'DM Sans',sans-serif;letter-spacing:-.3px;color:#fff;padding:16px 24px 0;margin:0}
+.vh h1 em{font-style:normal;color:#f2c76a}
+.vh-cta{display:flex;align-items:center;gap:10px;margin:20px 22px 0;padding:14px 22px 14px 14px;border-radius:99px;background:linear-gradient(90deg,#a8742c 0%,#e3b04b 35%,#f6dc95 60%,#e3b04b 100%);box-shadow:0 12px 34px -8px rgba(227,176,75,.6);color:#1a1205;text-decoration:none;font:800 15px/1.25 'DM Sans',sans-serif;text-transform:uppercase;text-align:center}
+.vh-coin{flex:0 0 40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c9,#e3b04b 55%,#7a5418);box-shadow:inset 0 0 0 3px rgba(255,240,190,.6),0 2px 6px rgba(0,0,0,.35);display:grid;place-items:center;font:900 12px Montserrat,sans-serif;font-style:normal;color:#6d4a12}
+.vh-cta span{flex:1}
+.vh-list{list-style:none;margin:0;padding:22px 30px 0 32px;text-align:left}
+.vh-list li{display:flex;gap:12px;align-items:flex-start;font:400 14px/1.45 'DM Sans',sans-serif;color:#ece6da;margin-bottom:12px}
+.vh-list svg{flex:0 0 22px;width:22px;height:22px;margin-top:-1px}
+.vh-foot{font:500 12px 'DM Sans',sans-serif;color:#a59d8c;margin:10px 0 0}
+@media(min-width:900px){
+ .vh{padding:40px 0 56px}.vh-bg{font-size:260px;left:-30px}
+ .vh-in{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:0 32px}
+ .vh-photo{order:2;width:100%;height:600px;margin:0}
+ .vh-photo img{-webkit-mask-image:radial-gradient(ellipse 60% 75% at 50% 38%,#000 58%,transparent 84%);mask-image:radial-gradient(ellipse 60% 75% at 50% 38%,#000 58%,transparent 84%)}
+ .vh-txt{text-align:left}.vh-logo{margin:0}.vh-tag{font-size:11px}.vh-wm{font-size:28px}
+ .vh h1{font-size:44px;line-height:1.18;padding:20px 0 0;max-width:640px}
+ .vh-cta{display:inline-flex;margin:30px 0 0;padding:16px 34px 16px 16px;font-size:17px;white-space:nowrap}
+ .vh-list{padding:28px 0 0;max-width:600px}.vh-list li{font-size:16px}
+}
+.vh h1{font-family:'DM Sans',sans-serif!important;font-weight:800!important;letter-spacing:-.3px!important}
 </style>
 <!-- Meta Pixel -->
 <script>
@@ -511,18 +543,18 @@ fbq('track','PageView');
   <a class="tn-btn" href="#form">Liberar diagnóstico</a>
 </div></nav>
 
-<!-- HERO (dobra 1 replicada da página original) -->
-<header class="d1">
-  <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="d1g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc93"/><stop offset=".55" stop-color="#d9a648"/><stop offset="1" stop-color="#9c6d24"/></linearGradient></defs></svg>
-  <div class="d1-in">
-    <div class="d1-txt">
-      <span class="d1-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#e3c27a" stroke-width="1.6"/><path d="M8 12.3l2.6 2.6L16 9.5" fill="none" stroke="#e3c27a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>E-commerce Million</span>
-      <h1>Aumente seu faturamento no Mercado Livre em 4 semanas</h1>
-      <p>O Diagnóstico Million é o passo a passo completo para organizar a conta, acertar anúncios, melhorar a conversão e escalar vendas com consistência. <b>Pare agora de ficar na tentativa e erro!</b></p>
-      <ul class="d1-cards"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="url(#d1g)"/><path d="M7 12.4l3.2 3.2L17 8.8" fill="none" stroke="#1a1205" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Melhore seu tempo de entrega<br>(Venda mais por ser rápido)</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="url(#d1g)"/><path d="M7 12.4l3.2 3.2L17 8.8" fill="none" stroke="#1a1205" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Domine a publicidade no Mercado Livre<br>(Deixe o medo de investir em Ads para trás)</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="url(#d1g)"/><path d="M7 12.4l3.2 3.2L17 8.8" fill="none" stroke="#1a1205" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Estratégias para vender mais<br>com os mesmos produtos</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="url(#d1g)"/><path d="M7 12.4l3.2 3.2L17 8.8" fill="none" stroke="#1a1205" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Lucre mais usando a central de promoções<br>(Estratégia correta de precificação)</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="url(#d1g)"/><path d="M7 12.4l3.2 3.2L17 8.8" fill="none" stroke="#1a1205" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Conquiste sua reputação na cor<br>verde em 15 dias</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="url(#d1g)"/><path d="M7 12.4l3.2 3.2L17 8.8" fill="none" stroke="#1a1205" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Anúncios que convertem<br>(Títulos, fotos e fichas que vendem)</span></li></ul>
-      <a class="btn d1-btn" id="heroCta" href="#form">Quero aumentar minhas vendas →</a>
+<!-- HERO (modelo LP validada) -->
+<header class="vh">
+  <div class="vh-bg" aria-hidden="true">MIL<br>LION</div>
+  <div class="vh-in">
+    <div class="vh-photo"><img src="assets/bio.jpg" width="400" height="645" alt="Fabrício, fundador da E-commerce Million" fetchpriority="high"></div>
+    <div class="vh-txt">
+      <div class="vh-logo"><span class="vh-tag">MÉTODO</span><div class="vh-wm">E-COMMERCE <span>MILLION</span></div></div>
+      <h1>Copie e cole o <em>Método DGE</em> que nos faz faturar <em>+R$100 mil</em> em até <em>4 semanas</em> no Mercado Livre e na Shopee.</h1>
+      <a class="vh-cta" id="heroCta" href="#form"><i class="vh-coin" aria-hidden="true">EM</i><span>Quero copiar o método e escalar minhas vendas!</span></a>
+      <ul class="vh-list"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#e3b04b" stroke-width="1.8"/><path d="M7 12.4l3.2 3.2L17 8.8" fill="none" stroke="#e3b04b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Reputação verde em até 15 dias, com o passo a passo exato.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#e3b04b" stroke-width="1.8"/><path d="M7 12.4l3.2 3.2L17 8.8" fill="none" stroke="#e3b04b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Anúncios que vendem todo dia: título, foto e ficha que convertem.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#e3b04b" stroke-width="1.8"/><path d="M7 12.4l3.2 3.2L17 8.8" fill="none" stroke="#e3b04b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ads com lucro: cada real investido volta com margem.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#e3b04b" stroke-width="1.8"/><path d="M7 12.4l3.2 3.2L17 8.8" fill="none" stroke="#e3b04b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Funciona em qualquer nicho, com os produtos que você já vende.</span></li></ul>
+      <p class="vh-foot">Esperar pra depois custa caro.</p>
     </div>
-    <div class="d1-photo"><img src="assets/bio.jpg" width="400" height="645" alt="Fabrício, fundador da E-commerce Million" fetchpriority="high"></div>
   </div>
 </header>
 
