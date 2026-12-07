@@ -61,6 +61,24 @@ svg text{font-family:Inter;fill:var(--mut);font-size:11px}
 #err{color:var(--bad);font-size:13px;min-height:18px}
 .note{font-size:12px;color:var(--mut);margin-top:10px}
 .lg{display:flex;gap:14px;font-size:12px;color:var(--mut)}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:900px){.sg{grid-template-columns:1fr}}
+.sg h3{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:0 0 8px}
+.it{border:1px solid var(--line);border-left:4px solid var(--gold2);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#fff}
+.it.alerta{border-left-color:var(--bad)}.it.pendencia{border-left-color:#111}.it.leitura{border-left-color:#8a8170}
+.it b{display:block;font-size:14px}.it p{margin:4px 0 6px;font-size:13px;color:var(--mut)}
+.it .ft{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.it .ft .btn{padding:3px 9px;font-size:12px;margin-left:auto}
+.it.done{opacity:.55}.it.done b{text-decoration:line-through}
+.tag.p1{background:#fde8e5;color:var(--bad)}.tag.ok{background:#e3f3ea;color:var(--ok)}
+.cr{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.cv{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.cv .im{aspect-ratio:1/1;background:#111 center/cover no-repeat;position:relative}
+.cv .im span{position:absolute;left:8px;top:8px}
+.cv .bd{padding:10px 12px}.cv .nm{font-weight:700;font-size:13px;line-height:1.3}.cv .cp{font-size:11px;color:var(--mut);margin:2px 0 8px}
+.cv dl{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin:0;font-size:12px}.cv dt{color:var(--mut)}.cv dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.cv .cpl{margin-top:8px;padding:6px 8px;border-radius:8px;background:var(--goldbg);display:flex;justify-content:space-between;font-size:13px;font-weight:700}
+.mk{grid-template-columns:repeat(6,1fr)}@media(max-width:900px){.mk{grid-template-columns:repeat(2,1fr)}}
+.cx input{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:14px Inter;margin:6px 0}
+.cx ol{font-size:13px;color:var(--mut);padding-left:18px}
 </style>
 </head>
 <body>
@@ -81,7 +99,16 @@ svg text{font-family:Inter;fill:var(--mut);font-size:11px}
   </div>
  </header>
 
+ <div class="card sec" id="sgc" style="margin-top:0;margin-bottom:14px"><h2>Sugestões e cobranças do dia <small id="sgi"></small></h2><div class="sg" id="sg"></div></div>
+
  <div class="grid k" id="kpis"></div>
+
+ <div class="card sec" id="mt"><h2>Campanha · Meta Ads <span class="ctl"><small id="mts"></small><button class="btn" id="mtr">Sincronizar agora</button></span></h2>
+  <div id="mtc"></div>
+  <div class="grid k mk" id="mk"></div>
+  <div class="grid two sec"><div><h2>Criativos <small>investimento, CPM, CTR e custo por lead</small></h2><div class="cr" id="cr"></div></div>
+  <div><h2>Investimento por dia</h2><div class="tw"><table id="mdia"></table></div></div></div>
+ </div>
 
  <div class="grid two sec">
   <div class="card"><h2>Visitas, cliques e leads <span class="lg"><span><i style="background:#111"></i>Visitas</span><span><i style="background:#d9b25a"></i>Cliques</span><span><i style="background:#b8892b"></i>Leads</span></span></h2><div id="chart"></div></div>
@@ -127,7 +154,7 @@ function seg(id,cb){$(id).addEventListener('click',function(e){var b=e.target.cl
 function load(){
  return fetch(RPC,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_senha:PW,p_dias:D,p_page:PG||null})})
  .then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j})})
- .then(function(j){DATA=j;$('login').hidden=true;$('app').hidden=false;render();$('upd').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' · desde '+new Date(j.desde).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})})
+ .then(function(j){DATA=j;loadEx();$('login').hidden=true;$('app').hidden=false;render();$('upd').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' · desde '+new Date(j.desde).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})})
  .catch(function(e){if(e&&/senha/.test(e.message||'')){try{localStorage.removeItem('em_painel_pw')}catch(x){}PW=null;$('app').hidden=true;$('login').hidden=false;$('err').textContent='Senha inválida.'}else{$('upd').textContent='Falha ao carregar. Tentando de novo…'}});
 }
 $('lf').addEventListener('submit',function(e){e.preventDefault();PW=$('pw').value.trim();$('err').textContent='';try{localStorage.setItem('em_painel_pw',PW)}catch(x){}load()});
@@ -212,6 +239,40 @@ function heat(reload){
   f.onload=function(){setTimeout(function(){try{var doc=f.contentDocument;hmH=Math.max(doc.documentElement.scrollHeight,doc.body.scrollHeight)}catch(e){hmH=6000}f.style.height=hmH+'px';draw()},900)};f.src=src}
  else draw();
 }
+
+var EXRPC='https://hmnhcinkmfwtutkbxejb.supabase.co/rest/v1/rpc/',EX=null;
+function call(fn,b){return fetch(EXRPC+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j})})}
+function brl(v){return v==null||isNaN(v)?'—':'R$ '+(+v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function loadEx(){return call('million_extra',{p_senha:PW,p_dias:D<=0?1:D}).then(function(j){EX=j;renderEx()}).catch(function(){})}
+function dt(s){var d=new Date(s+'T12:00:00');return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}
+function renderEx(){
+ var j=EX;if(!j)return;
+ var S=j.sugestoes||[],G={alerta:[],sugestao:[],pendencia:[]};
+ S.forEach(function(x){(G[x.tipo==='leitura'?'alerta':x.tipo]||G.sugestao).push(x)});
+ var ab=S.filter(function(x){return x.status==='aberta'}).length;
+ $('sgi').textContent=ab+' em aberto';
+ function it(x){var dn=x.status!=='aberta';return'<div class="it '+x.tipo+(dn?' done':'')+'"><b>'+esc(x.titulo)+'</b>'+(x.texto?'<p>'+esc(x.texto)+'</p>':'')+'<div class="ft">'+(x.prioridade==1&&!dn?'<span class="tag p1">urgente</span>':'')+(x.dono?'<span class="tag">'+esc(x.dono)+'</span>':'')+(x.prazo?'<span class="tag">prazo: '+esc(x.prazo)+'</span>':'')+'<span class="tag">'+dt(x.dia)+'</span>'+(dn?'<span class="tag ok">feito</span>':'')+'<button class="btn" data-sg="'+x.id+'" data-st="'+(dn?'aberta':'feita')+'">'+(dn?'Reabrir':'Feito ✓')+'</button></div></div>'}
+ function col(t,a){return'<div><h3>'+t+'</h3>'+(a.length?a.map(it).join(''):'<div class="empty">Nada aqui.</div>')+'</div>'}
+ $('sg').innerHTML=col('Alertas e leitura dos números',G.alerta)+col('Sugestões do dia',G.sugestao)+col('Cobranças: depende de você',G.pendencia);
+ var M=j.meta||{},C=j.criativos||[],DD=j.dias||[],LD=j.leads_dia||{};
+ $('mts').textContent=M.ultima_sync?'sincronizado '+new Date(M.ultima_sync).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+ if(!M.conectado||M.erro){
+  $('mtc').innerHTML='<div class="cx card" style="background:var(--goldbg);border-color:var(--gold2);margin-bottom:14px">'+(M.erro&&M.conectado?'<b style="color:var(--bad)">Erro na Meta: '+esc(M.erro)+'</b>':'<b>Conecte a Meta Ads para ver investimento, CPM, CTR e custo por lead de cada criativo.</b>')+
+  '<ol><li>Abra <a href="https://business.facebook.com/settings/system-users" target="_blank" rel="noopener">Gerenciador de Negócios → Usuários do sistema</a>, crie um usuário (função Admin) e dê acesso à conta de anúncios.</li><li>Clique em <b>Gerar token</b>, marque <b>ads_read</b> e copie.</li><li>Cole abaixo. O ID da conta é opcional (sem ele, puxo todas as contas ativas).</li></ol>'+
+  '<form id="cxf"><input id="cxt" type="password" placeholder="Token de acesso da Meta" autocomplete="off"><input id="cxa" placeholder="ID da conta de anúncios (opcional, ex: 123456789)"><button class="btn g">Conectar</button> <span id="cxm" class="note"></span></form></div>';
+  $('cxf').onsubmit=function(e){e.preventDefault();$('cxm').textContent='Conectando…';call('million_meta_conectar',{p_senha:PW,p_token:$('cxt').value,p_conta:$('cxa').value||null}).then(function(){$('cxm').textContent='Conectado. Puxando dados…';setTimeout(loadEx,15000)}).catch(function(){$('cxm').textContent='Falhou. Confira o token.'})};
+ }else $('mtc').innerHTML='';
+ var sp=0,im=0,lk=0,lm=0;DD.forEach(function(d){sp+=+d.spend;im+=+d.impr;lk+=+d.link_clicks;lm+=+d.leads_meta});
+ var ld=Object.values(LD).reduce(function(a,b){return a+b},0),dias=Math.max(1,DD.length);
+ var kp=[['Investimento',sp?brl(sp):'—',sp?brl(sp/dias)+' por dia':'aguardando Meta','gold'],['CPM',im?brl(sp/im*1000):'—','custo por mil impressões'],['CTR no link',im?pct(lk,im):'—',n(lk)+' cliques no link'],['CPC no link',lk?brl(sp/lk):'—','custo por clique'],['Custo por lead',ld&&sp?brl(sp/ld):'—',n(ld)+' leads na página','gold'],['Leads na Meta',n(lm),'o que o Pixel contou']];
+ $('mk').innerHTML=kp.map(function(x){return'<div class="card kp '+(x[3]||'')+'"><div class="l">'+x[0]+'</div><div class="v" style="font-size:22px">'+x[1]+'</div><div class="h">'+x[2]+'</div></div>'}).join('');
+ $('cr').innerHTML=C.length?C.map(function(c){var st=c.status==='ACTIVE'?'<span class="tag ok">ativo</span>':'<span class="tag">'+esc((c.status||'').toLowerCase().replace(/_/g,' '))+'</span>';
+  var cpl=c.leads?brl(c.spend/c.leads):(c.spend>0?'sem lead':'—');
+  return'<div class="cv"><a class="im" '+(c.link?'href="'+esc(c.link)+'" target="_blank" rel="noopener"':'')+' style="background-image:url(\''+esc(c.thumb||'')+'\')"><span>'+st+'</span></a><div class="bd"><div class="nm">'+esc(c.nome)+'</div><div class="cp">'+esc(c.campanha||'')+(c.conjunto?' · '+esc(c.conjunto):'')+'</div><dl><dt>Investido</dt><dd>'+brl(c.spend)+'</dd><dt>CPM</dt><dd>'+(c.impr?brl(c.spend/c.impr*1000):'—')+'</dd><dt>Impressões</dt><dd>'+n(c.impr)+'</dd><dt>CTR link</dt><dd>'+(c.impr?pct(c.link_clicks,c.impr):'—')+'</dd><dt>CPC link</dt><dd>'+(c.link_clicks?brl(c.spend/c.link_clicks):'—')+'</dd><dt>Visitas na LP</dt><dd>'+n(c.visitas)+'</dd><dt>Leads (LP / Meta)</dt><dd>'+n(c.leads)+' / '+n(c.leads_meta)+'</dd></dl><div class="cpl"><span>Custo por lead</span><span>'+cpl+'</span></div></div></div>'}).join(''):'<div class="empty">'+(M.conectado?'Nenhum criativo com entrega no período.':'Aguardando conexão com a Meta.')+'</div>';
+ $('mdia').innerHTML='<tr><th>Dia</th><th class="n">Investido</th><th class="n">CPM</th><th class="n">Cliques</th><th class="n">Leads</th><th class="n">CPL</th></tr>'+(DD.length?DD.slice().reverse().map(function(d){var l=LD[d.dia]||0;return'<tr><td>'+dt(d.dia)+'</td><td class="n">'+brl(d.spend)+'</td><td class="n">'+(+d.impr?brl(d.spend/d.impr*1000):'—')+'</td><td class="n">'+n(+d.link_clicks)+'</td><td class="n"><b>'+l+'</b></td><td class="n">'+(l?brl(d.spend/l):'—')+'</td></tr>'}).join(''):'<tr><td colspan="6" class="empty">Sem dados da Meta ainda.</td></tr>');
+}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-sg]');if(!b)return;b.disabled=true;call('million_sugestao',{p_senha:PW,p_id:+b.dataset.sg,p_status:b.dataset.st}).then(loadEx)});
+$('mtr').onclick=function(){this.textContent='Sincronizando…';var t=this;call('million_meta_sync',{p_senha:PW}).then(function(){setTimeout(function(){loadEx();t.textContent='Sincronizar agora'},15000)})};
 addEventListener('resize',function(){if(DATA){chart(DATA);heat(false)}});
 if(PW)load();else $('login').hidden=false;
 clearInterval(timer);timer=setInterval(function(){if(PW&&!document.hidden)load()},60000);
