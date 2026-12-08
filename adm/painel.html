@@ -107,6 +107,18 @@ a{color:var(--gold2)}select,input{color-scheme:dark}
 #ld p{margin:12px 0 0;text-align:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 @keyframes sp{to{transform:rotate(360deg)}}@keyframes pu{50%{transform:scale(.92)}}
 @media(prefers-reduced-motion:reduce){#ld .c:before,#ld .c b,.as .coin{animation:none}}
+.lac{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}@media(max-width:1000px){.lac{grid-template-columns:repeat(3,1fr)}}@media(max-width:600px){.lac{grid-template-columns:repeat(2,1fr)}}
+.lc{position:relative;border:1px solid var(--line);border-radius:14px;padding:12px 12px 10px;background:var(--card2);overflow:hidden}
+.lc:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--st)}
+.lc.r{--st:var(--bad);background:linear-gradient(180deg,rgba(255,91,79,.10),var(--card2) 70%);border-color:rgba(255,91,79,.35)}.lc.y{--st:#f0b429}.lc.g{--st:var(--ok)}.lc.n{--st:#4a4436}
+.lc .t{font-size:12px;color:#c9c1ad;display:flex;justify-content:space-between;gap:6px}.lc .t i{font-style:normal;color:var(--st);font-size:11px;font-weight:800}
+.lc .v{font-size:24px;font-weight:800;margin:4px 0 8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lc .b{height:5px;border-radius:9px;background:var(--trk);overflow:hidden}.lc .b span{display:block;height:100%;background:var(--st);border-radius:9px}
+.lc .m{font-size:11px;color:var(--mut);margin-top:5px}
+.lgd{font-size:12px;font-weight:500;color:var(--mut);display:flex;gap:6px;align-items:center}.lgd .r{color:var(--bad)}.lgd .y{color:#f0b429}.lgd .gr{color:var(--ok)}
+.it{padding:9px 10px}.it summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px}.it summary::-webkit-details-marker{display:none}
+.it summary b{flex:1;font-size:13.5px;display:block}.it p{margin:6px 0 0}.it .btn{padding:3px 9px;font-size:12px;flex:none}
+.it .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none}.it.alerta .dot{background:var(--bad)}.it.pendencia .dot{background:var(--ink)}.it .pz{font-size:11px;color:var(--mut);flex:none}.it .pz.at{color:var(--bad);font-weight:700}
 </style>
 </head>
 <body>
@@ -133,28 +145,29 @@ a{color:var(--gold2)}select,input{color-scheme:dark}
   <div class="as"><div class="k">Assistente Million</div><div class="t" id="ast">—</div><div class="x" id="asx"></div><a class="go" href="#sgc">Ver sugestões →</a><div class="coin">EM</div></div>
  </div>
 
- <div class="grid k6"><div id="kpis" style="display:contents"></div><div id="mk" style="display:contents"></div></div>
+ <div class="card"><h2>Onde está a lacuna <span class="lgd"><span class="r">●</span> crítico <span class="y">●</span> atenção <span class="gr">●</span> ok</span></h2><div class="lac" id="lac"></div></div>
+ <div hidden><div id="kpis"></div><div id="mk"></div></div>
 
  <div class="grid two sec">
-  <div class="card"><h2>Visitas, cliques e leads <span class="lg"><span><i style="background:#5b5446"></i>Visitas</span><span><i style="background:#d9b25a"></i>Cliques</span><span><i style="background:#b8892b"></i>Leads</span></span></h2><div id="chart"></div></div>
-  <div class="card"><h2>Central de alertas <small id="ali"></small></h2><div id="alc"></div></div>
+  <div class="card"><h2>Evolução <span class="lg"><span><i style="background:#5b5446"></i>Visitas</span><span><i style="background:#d9b25a"></i>Cliques</span><span><i style="background:#b8892b"></i>Leads</span></span></h2><div id="chart"></div></div>
+  <div class="card"><h2>Urgente <small id="ali"></small></h2><div id="alc"></div></div>
  </div>
 
- <div class="card sec" id="sgc"><h2>Sugestões e cobranças do dia <small id="sgi"></small></h2><div class="sg" id="sg"></div></div>
+ <div class="card sec" id="sgc"><h2>Plano do dia <small id="sgi"></small></h2><div class="sg" id="sg"></div></div>
 
  <div class="card sec" id="mt"><h2>Campanha · Meta Ads <span class="ctl"><small id="mts"></small><button class="btn" id="mtr">Sincronizar agora</button></span></h2>
   <div id="mtc"></div>
-  <div class="grid two sec"><div><h2>Criativos <small>investimento, CPM, CTR e custo por lead</small></h2><div class="cr" id="cr"></div></div>
+  <div class="grid two sec"><div><h2>Criativos</h2><div class="cr" id="cr"></div></div>
   <div><h2>Investimento por dia</h2><div class="tw"><table id="mdia"></table></div></div></div>
  </div>
 
  <div class="grid two sec">
-  <div class="card"><h2>Origem: campanha e criativo <small>visitas × leads por UTM</small></h2><div class="tw"><table id="orig"></table></div></div>
-  <div class="card fun"><h2>Funil da página <small>sessões</small></h2><div id="fun"></div></div>
+  <div class="card"><h2>Origem por criativo</h2><div class="tw"><table id="orig"></table></div></div>
+  <div class="card fun"><h2>Funil</h2><div id="fun"></div></div>
  </div>
 
  <div class="grid half sec">
-  <div class="card"><h2>Onde mais clicam <small>elementos</small></h2><div id="clk"></div></div>
+  <div class="card"><h2>Onde clicam</h2><div id="clk"></div></div>
   <div class="card"><h2>Até onde rolam a página</h2><div id="scr"></div><h2 style="margin-top:18px">Dispositivo</h2><div id="dev"></div></div>
  </div>
 
@@ -173,7 +186,7 @@ a{color:var(--gold2)}select,input{color-scheme:dark}
   <h2>Leads <span class="ctl"><label style="font-size:12px;font-weight:500"><input type="checkbox" id="hide" checked> ocultar testes</label><button class="btn" id="csv">Baixar CSV</button></span></h2>
   <div class="tw"><table id="leads"></table></div>
  </div>
- <div class="note">Atualiza sozinho a cada 1 minuto. Investimento, CPM e custo por lead vêm da Meta Ads (sincroniza a cada hora). Meta de leads: 60 por dia (2 SDRs × 30).</div>
+ 
 </div>
 
 <script>
@@ -220,7 +233,7 @@ function render(){
  var S=j.scroll||{},tot=S.total||k.visitas||0;
  var fs=[['Visitas',k.visitas],['Rolaram 50%',S['50']],['Clicaram no CTA',Math.min(k.cliques_cta,k.visitas)],['Iniciaram o form',k.form_start],['Viraram lead',leads]];
  var mx=Math.max(1,k.visitas);
- $('fun').innerHTML=fs.map(function(f,i){var w=Math.max(f[1]?6:0,(f[1]||0)/mx*100);return'<div class="st"><div class="lb">'+f[0]+'</div><div class="b"><i style="width:'+w+'%">'+(f[1]?n(f[1]):'')+'</i></div><div class="p">'+(i?pct(f[1],fs[i-1][1]):'')+'</div></div>'}).join('')+'<div class="note">% = passagem da etapa anterior para a próxima.</div>';
+ $('fun').innerHTML=fs.map(function(f,i){var w=Math.max(f[1]?6:0,(f[1]||0)/mx*100);return'<div class="st"><div class="lb">'+f[0]+'</div><div class="b"><i style="width:'+w+'%">'+(f[1]?n(f[1]):'')+'</i></div><div class="p">'+(i?pct(f[1],fs[i-1][1]):'')+'</div></div>'}).join('');
  var m={};(j.origem_visitas||[]).forEach(function(o){var key=o.src+'|'+o.camp+'|'+o.cont;m[key]={src:o.src,camp:o.camp,cont:o.cont,v:o.n,l:0}});
  LV.forEach(function(l){var key=(l.src||'(direto)')+'|'+(l.camp||'-')+'|'+(l.cont||'-');m[key]=m[key]||{src:l.src||'(direto)',camp:l.camp||'-',cont:l.cont||'-',v:0,l:0};m[key].l++});
  var rows=Object.values(m).sort(function(a,b){return b.l-a.l||b.v-a.v});
@@ -291,9 +304,9 @@ function renderEx(){
  S.forEach(function(x){(G[x.tipo==='leitura'?'alerta':x.tipo]||G.sugestao).push(x)});
  var ab=S.filter(function(x){return x.status==='aberta'}).length;
  $('sgi').textContent=ab+' em aberto';
- function it(x){var dn=x.status!=='aberta';return'<div class="it '+x.tipo+(dn?' done':'')+'"><b>'+esc(x.titulo)+'</b>'+(x.texto?'<p>'+esc(x.texto)+'</p>':'')+'<div class="ft">'+(x.prioridade==1&&!dn?'<span class="tag p1">urgente</span>':'')+(x.dono?'<span class="tag">'+esc(x.dono)+'</span>':'')+(x.prazo?'<span class="tag">prazo: '+esc(x.prazo)+'</span>':'')+'<span class="tag">'+dt(x.dia)+'</span>'+(dn?'<span class="tag ok">feito</span>':'')+'<button class="btn" data-sg="'+x.id+'" data-st="'+(dn?'aberta':'feita')+'">'+(dn?'Reabrir':'Feito ✓')+'</button></div></div>'}
+ function it(x){var dn=x.status!=='aberta',at=/atras/i.test(x.prazo||'');return'<details class="it '+x.tipo+(dn?' done':'')+'"><summary><i class="dot"></i><b>'+esc(x.titulo)+'</b>'+(x.prazo&&!dn?'<span class="pz'+(at?' at':'')+'">'+esc(x.prazo)+'</span>':'')+'<button class="btn" data-sg="'+x.id+'" data-st="'+(dn?'aberta':'feita')+'" title="'+(dn?'Reabrir':'Marcar como feito')+'">'+(dn?'↺':'✓')+'</button></summary>'+(x.texto?'<p>'+esc(x.texto)+(x.dono?' · '+esc(x.dono):'')+'</p>':'')+'</details>'}
  function col(t,a){return'<div><h3>'+t+'</h3>'+(a.length?a.map(it).join(''):'<div class="empty">Nada aqui.</div>')+'</div>'}
- $('sg').innerHTML=col('Alertas e leitura dos números',G.alerta)+col('Sugestões do dia',G.sugestao)+col('Cobranças: depende de você',G.pendencia);
+ $('sg').innerHTML=col('⚠ Alertas',G.alerta)+col('▶ Fazer hoje',G.sugestao)+col('⏱ Depende de você',G.pendencia);
  var M=j.meta||{},C=j.criativos||[],DD=j.dias||[],LD=j.leads_dia||{};
  $('mts').textContent=M.ultima_sync?'sincronizado '+new Date(M.ultima_sync).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
  if(!M.conectado||M.erro){
@@ -330,15 +343,31 @@ function hero(){
   [conv/META_CONV,conv.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%',m(conv/META_CONV),'Conversão da página','meta '+META_CONV+'% · '+n(k.visitantes)+' visitantes'],
   [sp?Math.min(1,sp/(sp+1)):0,sp?brl(sp).replace(',00',''):'—','<div class="m">'+(E.meta&&E.meta.conectado?'sem meta':'conecte a Meta')+'</div>','Investimento',sp?brl(sp/Math.max(1,DD.length))+' por dia':'aguardando dados'],
   [cpl?Math.max(0,1-cpl/150):0,cpl?brl(cpl):'—','<div class="m">sem meta</div>','Custo por lead',im?'CPM '+brl(sp/im*1000):'aguardando dados']];
+ var SC=DATA.scroll||{},vis=k.visitas||0,vd=vis/dias,mv=META_LEADS_DIA/(META_CONV/100),lk=0;DD.forEach(function(d){lk+=+d.link_clicks});
+ var cta=Math.min(k.cliques_cta||0,vis);
+ function P(a,b){return b?a/b*100:null}function f1(v){return v==null?'—':v.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%'}
+ // [rótulo, valor exibido, razão vs meta (1 = bateu), texto da meta]
+ var L=[['Leads/dia',(leads/dias).toLocaleString('pt-BR',{maximumFractionDigits:1}),leads/dias/META_LEADS_DIA,'meta '+META_LEADS_DIA],
+  ['Visitas/dia',Math.round(vd).toLocaleString('pt-BR'),vd/mv,'meta '+n(Math.round(mv))],
+  ['Conversão',f1(conv),conv/META_CONV,'meta '+META_CONV+'%'],
+  ['Rolam 50%',f1(P(SC['50']||0,vis)),vis?P(SC['50']||0,vis)/40:null,'meta 40%'],
+  ['Clicam no botão',f1(P(cta,vis)),vis?P(cta,vis)/15:null,'meta 15%'],
+  ['Abrem o form',f1(P(k.form_start,vis)),vis?P(k.form_start,vis)/10:null,'meta 10%'],
+  ['Form → lead',f1(P(leads,k.form_start)),k.form_start?P(leads,k.form_start)/60:null,'meta 60%'],
+  ['CPM',im?brl(sp/im*1000):'—',im?70/(sp/im*1000):null,'meta ≤ R$ 70'],
+  ['CTR no link',im?f1(P(lk,im)):'—',im?P(lk,im)/1:null,'meta 1%'],
+  ['Custo por lead',cpl?brl(cpl):'—',cpl?30/cpl:null,'meta ≤ R$ 30']];
+ var red=0;$('lac').innerHTML=L.map(function(x){var r=x[2],c=r==null?'n':r>=1?'g':r>=.6?'y':'r';if(c==='r')red++;
+  return'<div class="lc '+c+'"><div class="t">'+x[0]+'<i>'+(c==='n'?'':c==='g'?'OK':c==='y'?'ATENÇÃO':'LACUNA')+'</i></div><div class="v">'+x[1]+'</div><div class="b"><span style="width:'+(r==null?0:Math.max(4,Math.min(100,r*100)))+'%"></span></div><div class="m">'+x[3]+'</div></div>'}).join('');
  $('gs').innerHTML=G.map(function(g){return'<div class="ga">'+gauge(g[0])+'<div class="v">'+g[1]+'</div>'+g[2]+'<div class="l">'+g[3]+'</div><div class="s">'+g[4]+'</div></div>'}).join('');
  var S=(E.sugestoes||[]).filter(function(x){return x.status==='aberta'}),A=S.filter(function(x){return x.tipo==='alerta'||x.prioridade==1});
  var LD=E.leads_dia||{},f2=function(x){return String(x).padStart(2,'0')},td=new Date(),yd=new Date(Date.now()-864e5),kk=function(d){return d.getFullYear()+'-'+f2(d.getMonth()+1)+'-'+f2(d.getDate())};
- $('ast').textContent=A.length+' ponto'+(A.length==1?'':'s')+' de atenção hoje';
+ $('ast').textContent=(red||A.length)+' lacuna'+((red||A.length)==1?'':'s')+' hoje';
  $('asx').textContent='Leads: '+(LD[kk(td)]||0)+' hoje · '+(LD[kk(yd)]||0)+' ontem';
  $('ali').textContent=A.length+' urgente'+(A.length==1?'':'s');
- $('alc').innerHTML=A.length?A.slice(0,6).map(function(x){return'<a class="al'+(x.tipo==='alerta'?'':' g')+'" href="#sgc"><i>⚠</i><div><b>'+esc(x.titulo)+'</b><span>'+esc(x.texto||'')+(x.dono?' · '+esc(x.dono):'')+'</span></div><em>↗</em></a>'}).join(''):'<div class="empty">Nada urgente. Bom sinal.</div>';
+ $('alc').innerHTML=A.length?A.slice(0,6).map(function(x){return'<a class="al'+(x.tipo==='alerta'?'':' g')+'" href="#sgc"><i>⚠</i><div><b>'+esc(x.titulo)+'</b></div><em>↗</em></a>'}).join(''):'<div class="empty">Nada urgente. Bom sinal.</div>';
 }
-document.addEventListener('click',function(e){var b=e.target.closest('[data-sg]');if(!b)return;b.disabled=true;call('million_sugestao',{p_senha:PW,p_id:+b.dataset.sg,p_status:b.dataset.st}).then(load)});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-sg]');if(!b)return;e.preventDefault();b.disabled=true;call('million_sugestao',{p_senha:PW,p_id:+b.dataset.sg,p_status:b.dataset.st}).then(load)});
 $('mtr').onclick=function(){this.textContent='Sincronizando…';var t=this;call('million_meta_sync',{p_senha:PW}).then(function(){setTimeout(function(){load();t.textContent='Sincronizar agora'},15000)})};
 addEventListener('resize',function(){if(DATA){chart(DATA);heat(false)}});
 if(PW)load();else $('login').hidden=false;
