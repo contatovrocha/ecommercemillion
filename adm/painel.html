@@ -137,6 +137,18 @@ a{color:var(--gold2)}select,input{color-scheme:dark}
 #cw form.in textarea{flex:1;resize:none;height:42px;max-height:120px;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px;font:14px Inter}
 #cw form.in button{background:var(--gold);border:0;border-radius:12px;width:46px;font-size:18px;cursor:pointer;color:#0a0a0a}
 .it .ask{background:none;border:1px solid var(--line);color:var(--gold2);border-radius:99px;padding:3px 8px;font-size:12px;cursor:pointer;flex:none}
+#cw .tb{display:flex;gap:4px;padding:8px 10px;border-bottom:1px solid var(--line);background:#0b0b0d}
+#cw .tb button{flex:1;background:none;border:0;color:var(--mut);font:600 12px Inter;padding:7px 4px;border-radius:99px;cursor:pointer}#cw .tb button.on{background:var(--card2);color:var(--gold2)}
+#cw .tb span{font-size:10px;background:var(--trk);padding:1px 6px;border-radius:99px;margin-left:3px}
+#cw .pn{flex:1;display:flex;flex-direction:column;min-height:0}#cw .pn[hidden]{display:none}
+#cw .fb{display:flex;gap:6px;margin-top:6px}#cw .fb button{background:none;border:1px solid var(--line);color:var(--mut);border-radius:99px;padding:2px 8px;font-size:11px;cursor:pointer}
+#cw .qs.in-msg{padding:6px 0 0}
+#cw .bl{flex:1;overflow:auto;padding:10px 14px;display:flex;flex-direction:column;gap:6px}
+#cbk{display:flex;flex-direction:column;flex:1;min-height:0}#cbf{margin:10px 14px 0;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px;font:13px Inter}
+#cbl button{text-align:left;background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 10px;font:13px Inter;cursor:pointer}#cbl button:hover{border-color:var(--gold)}
+#ccb h4{margin:10px 0 2px;font-size:12px;color:var(--gold2);text-transform:uppercase;letter-spacing:.05em}#ccb h4 small{color:var(--mut)}
+.cc{position:relative;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 26px 8px 10px;font-size:12.5px;color:#c9c1ad}.cc b{display:block;color:var(--ink);font-size:13px;margin-bottom:2px}
+.cc button{position:absolute;right:6px;top:6px;background:none;border:0;color:var(--mut);font-size:16px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -402,33 +414,10 @@ function hero(){
 document.addEventListener('click',function(e){var b=e.target.closest('[data-sg]');if(!b)return;e.preventDefault();b.disabled=true;call('million_sugestao',{p_senha:PW,p_id:+b.dataset.sg,p_status:b.dataset.st}).then(load)});
 $('mtr').onclick=function(){this.textContent='Sincronizando…';var t=this;call('million_meta_sync',{p_senha:PW}).then(function(){setTimeout(function(){load();t.textContent='Sincronizar agora'},15000)})};
 
-var CHAT='https://hmnhcinkmfwtutkbxejb.supabase.co/functions/v1/million-chat',chatOk=null,chatBusy=false;
-function cpost(b){b.senha=PW;return fetch(CHAT,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify(b)}).then(function(r){return r.json()})}
-function cadd(role,t){var d=document.createElement('div');d.className='mg '+role;d.textContent=t;$('cms').appendChild(d);$('cms').scrollTop=1e9;return d}
-function copen(pre){$('cw').hidden=false;$('cb').querySelector('span').style.display='none';
- if(chatOk===null){$('cms').innerHTML='';cadd('a t','Carregando…');cpost({acao:'historico'}).then(function(j){chatOk=!!j.conectado;$('cms').innerHTML='';
-  if(!chatOk)return cconnect();
-  (j.mensagens||[]).forEach(function(m){cadd(m.role==='user'?'u':'a',m.texto)});
-  if(!(j.mensagens||[]).length)cadd('a','Oi! Eu leio os números do painel e o plano do dia. Pergunte o que quiser ou clique em 💬 em qualquer sugestão.');
-  if(pre)csend(pre)})}
- else if(pre&&chatOk)csend(pre);
- setTimeout(function(){$('ct').focus()},50)}
-function cconnect(){var d=cadd('a','Para ligar a IA, cole uma chave da API da Anthropic (console.anthropic.com → API Keys). Ela fica guardada criptografada no banco.');
- var f=document.createElement('form');f.className='cx';f.innerHTML='<input id="ck" type="password" placeholder="sk-ant-..." autocomplete="off"><button class="btn g">Conectar IA</button>';d.appendChild(f);
- f.onsubmit=function(e){e.preventDefault();call('million_ia_conectar',{p_senha:PW,p_key:$('ck').value}).then(function(){chatOk=null;copen()}).catch(function(){cadd('a t','Não consegui salvar a chave.')})}}
-function csend(t){t=(t||'').trim();if(!t||chatBusy)return;if(!chatOk){cadd('a t','Conecte a IA primeiro.');return}
- chatBusy=true;cadd('u',t);$('ct').value='';var w=cadd('a t','Analisando os números…');
- cpost({mensagem:t}).then(function(j){w.remove();if(j.erro){if(j.erro==='ia_desconectada'){chatOk=false;cconnect()}else cadd('a t',j.erro);return}cadd('a',j.resposta);if(j.mudou)loadEx()})
- .catch(function(){w.remove();cadd('a t','Falha de conexão. Tente de novo.')}).then(function(){chatBusy=false})}
-$('cb').onclick=function(){$('cw').hidden?copen():($('cw').hidden=true)};$('cwx').onclick=function(){$('cw').hidden=true};
-$('cwl').onclick=function(){if(!confirm('Apagar a conversa?'))return;cpost({acao:'limpar'}).then(function(){$('cms').innerHTML='';cadd('a','Conversa limpa.')})};
-$('cf').onsubmit=function(e){e.preventDefault();csend($('ct').value)};
-$('ct').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();csend(this.value)}});
-$('cqs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)copen(b.textContent)});
-document.addEventListener('click',function(e){var b=e.target.closest('[data-ask]');if(!b)return;e.preventDefault();var x=((EX&&EX.sugestoes)||[]).find(function(s){return s.id==b.dataset.ask});if(x)copen('Sobre "'+x.titulo+'" (#'+x.id+'): por que isso e como executar?')});
 addEventListener('resize',function(){if(DATA){chart(DATA);heat(false)}});
 if(PW)load();else $('login').hidden=false;
 clearInterval(timer);timer=setInterval(function(){if(PW&&!document.hidden)load()},60000);
 </script>
+<script src="estrategista.js?v=1"></script>
 </body>
 </html>
