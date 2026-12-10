@@ -119,6 +119,24 @@ a{color:var(--gold2)}select,input{color-scheme:dark}
 .it{padding:9px 10px}.it summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px}.it summary::-webkit-details-marker{display:none}
 .it summary b{flex:1;font-size:13.5px;display:block}.it p{margin:6px 0 0}.it .btn{padding:3px 9px;font-size:12px;flex:none}
 .it .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none}.it.alerta .dot{background:var(--bad)}.it.pendencia .dot{background:var(--ink)}.it .pz{font-size:11px;color:var(--mut);flex:none}.it .pz.at{color:var(--bad);font-weight:700}
+#cb{position:fixed;right:20px;bottom:20px;z-index:60;width:64px;height:64px;border-radius:50%;border:3px solid var(--gold2);background:radial-gradient(circle at 35% 30%,#2a2a2a,#050505 70%);color:var(--gold2);font:700 22px 'Playfair Display SC',serif;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 0 rgba(212,168,67,.5);animation:cbp 2.4s infinite}
+#cb span{position:absolute;right:70px;top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--gold);color:#0a0a0a;font:700 12px Inter;padding:6px 10px;border-radius:99px}
+@keyframes cbp{70%{box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 14px rgba(212,168,67,0)}}
+#cw{position:fixed;right:20px;bottom:96px;z-index:61;width:400px;max-width:calc(100vw - 32px);height:min(620px,calc(100vh - 130px));display:flex;flex-direction:column;background:#0d0d10;border:1px solid #3a3020;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden}
+#cw[hidden],#cb[hidden]{display:none}
+#cw .hd{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(135deg,#f6d98d,#d4a843 55%,#8a6212);color:#140f05}
+#cw .hd b{font-size:14px;display:block}#cw .hd small{font-size:11px;opacity:.75}#cw .hd .x{margin-left:auto;background:none;border:0;font-size:20px;cursor:pointer;color:#140f05}
+#cw .hd .cl{background:rgba(0,0,0,.15);border:0;border-radius:99px;padding:4px 9px;font:600 11px Inter;cursor:pointer;color:#140f05}
+#cw .ms{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.mg{max-width:86%;padding:9px 12px;border-radius:14px;font-size:13.5px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word}
+.mg.u{align-self:flex-end;background:var(--gold);color:#0a0a0a;border-bottom-right-radius:4px}
+.mg.a{align-self:flex-start;background:var(--card2);border:1px solid var(--line);border-bottom-left-radius:4px}
+.mg.t{color:var(--mut);font-style:italic}
+#cw .qs{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 8px}#cw .qs button{background:var(--card2);border:1px solid var(--line);color:#c9c1ad;border-radius:99px;padding:5px 10px;font:500 12px Inter;cursor:pointer}
+#cw form.in{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+#cw form.in textarea{flex:1;resize:none;height:42px;max-height:120px;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px;font:14px Inter}
+#cw form.in button{background:var(--gold);border:0;border-radius:12px;width:46px;font-size:18px;cursor:pointer;color:#0a0a0a}
+.it .ask{background:none;border:1px solid var(--line);color:var(--gold2);border-radius:99px;padding:3px 8px;font-size:12px;cursor:pointer;flex:none}
 </style>
 </head>
 <body>
@@ -191,6 +209,13 @@ a{color:var(--gold2)}select,input{color-scheme:dark}
  
 </div>
 
+<button id="cb" hidden title="Conversar com a IA">EM<span>Pergunte à IA</span></button>
+<div id="cw" hidden>
+ <div class="hd"><div><b>Assistente Million</b><small>conhece os números e o plano do dia</small></div><button class="cl" id="cwl">Limpar</button><button class="x" id="cwx" aria-label="Fechar">×</button></div>
+ <div class="ms" id="cms"></div>
+ <div class="qs" id="cqs"><button>Qual a maior lacuna hoje?</button><button>Qual criativo pausar?</button><button>O que fazer primeiro?</button></div>
+ <form class="in" id="cf"><textarea id="ct" placeholder="Pergunte à IA…"></textarea><button aria-label="Enviar">➤</button></form>
+</div>
 <script>
 var RPC='https://hmnhcinkmfwtutkbxejb.supabase.co/rest/v1/rpc/million_painel',KEY='sb_publishable_U-B2cBm468M1lHoGZIzSnA_lmBsWe1S';
 var PW=null,D=7,PG='',HMD='desktop',HMP='lp01',DATA=null,timer=null;
@@ -210,7 +235,7 @@ function load(){ldOn();
 function load1(){
  return fetch(RPC,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_senha:PW,p_dias:D,p_page:PG||null})})
  .then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j})})
- .then(function(j){DATA=j;$('login').hidden=true;$('app').hidden=false;render();$('upd').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' · desde '+new Date(j.desde).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})})
+ .then(function(j){DATA=j;$('login').hidden=true;$('cb').hidden=false;$('app').hidden=false;render();$('upd').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' · desde '+new Date(j.desde).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})})
  .catch(function(e){if(e&&/senha/.test(e.message||'')){try{localStorage.removeItem('em_painel_pw')}catch(x){}PW=null;$('app').hidden=true;$('login').hidden=false;$('err').textContent='Senha inválida.'}else{$('upd').textContent='Falha ao carregar. Tentando de novo…'}});
 }
 $('lf').addEventListener('submit',function(e){e.preventDefault();PW=$('pw').value.trim();$('err').textContent='';try{localStorage.setItem('em_painel_pw',PW)}catch(x){}load()});
@@ -307,7 +332,7 @@ function renderEx(){
  S.forEach(function(x){(G[x.tipo==='leitura'?'alerta':x.tipo]||G.sugestao).push(x)});
  var ab=S.filter(function(x){return x.status==='aberta'}).length;
  $('sgi').textContent=ab+' em aberto';
- function it(x){var dn=x.status!=='aberta',at=/atras/i.test(x.prazo||'');return'<details class="it '+x.tipo+(dn?' done':'')+'"><summary><i class="dot"></i><b>'+esc(x.titulo)+'</b>'+(x.prazo&&!dn?'<span class="pz'+(at?' at':'')+'">'+esc(x.prazo)+'</span>':'')+'<button class="btn" data-sg="'+x.id+'" data-st="'+(dn?'aberta':'feita')+'" title="'+(dn?'Reabrir':'Marcar como feito')+'">'+(dn?'↺':'✓')+'</button></summary>'+(x.texto?'<p>'+esc(x.texto)+(x.dono?' · '+esc(x.dono):'')+'</p>':'')+'</details>'}
+ function it(x){var dn=x.status!=='aberta',at=/atras/i.test(x.prazo||'');return'<details class="it '+x.tipo+(dn?' done':'')+'"><summary><i class="dot"></i><b>'+esc(x.titulo)+'</b>'+(x.prazo&&!dn?'<span class="pz'+(at?' at':'')+'">'+esc(x.prazo)+'</span>':'')+'<button class="ask" data-ask="'+x.id+'" title="Perguntar à IA">💬</button><button class="btn" data-sg="'+x.id+'" data-st="'+(dn?'aberta':'feita')+'" title="'+(dn?'Reabrir':'Marcar como feito')+'">'+(dn?'↺':'✓')+'</button></summary>'+(x.texto?'<p>'+esc(x.texto)+(x.dono?' · '+esc(x.dono):'')+'</p>':'')+'</details>'}
  function col(t,a){return'<div><h3>'+t+'</h3>'+(a.length?a.map(it).join(''):'<div class="empty">Nada aqui.</div>')+'</div>'}
  $('sg').innerHTML=col('⚠ Alertas',G.alerta)+col('▶ Fazer hoje',G.sugestao)+col('⏱ Depende de você',G.pendencia);
  var M=j.meta||{},C=j.criativos||[],DD=j.dias||[],LD=j.leads_dia||{};
@@ -376,6 +401,31 @@ function hero(){
 }
 document.addEventListener('click',function(e){var b=e.target.closest('[data-sg]');if(!b)return;e.preventDefault();b.disabled=true;call('million_sugestao',{p_senha:PW,p_id:+b.dataset.sg,p_status:b.dataset.st}).then(load)});
 $('mtr').onclick=function(){this.textContent='Sincronizando…';var t=this;call('million_meta_sync',{p_senha:PW}).then(function(){setTimeout(function(){load();t.textContent='Sincronizar agora'},15000)})};
+
+var CHAT='https://hmnhcinkmfwtutkbxejb.supabase.co/functions/v1/million-chat',chatOk=null,chatBusy=false;
+function cpost(b){b.senha=PW;return fetch(CHAT,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+function cadd(role,t){var d=document.createElement('div');d.className='mg '+role;d.textContent=t;$('cms').appendChild(d);$('cms').scrollTop=1e9;return d}
+function copen(pre){$('cw').hidden=false;$('cb').querySelector('span').style.display='none';
+ if(chatOk===null){$('cms').innerHTML='';cadd('a t','Carregando…');cpost({acao:'historico'}).then(function(j){chatOk=!!j.conectado;$('cms').innerHTML='';
+  if(!chatOk)return cconnect();
+  (j.mensagens||[]).forEach(function(m){cadd(m.role==='user'?'u':'a',m.texto)});
+  if(!(j.mensagens||[]).length)cadd('a','Oi! Eu leio os números do painel e o plano do dia. Pergunte o que quiser ou clique em 💬 em qualquer sugestão.');
+  if(pre)csend(pre)})}
+ else if(pre&&chatOk)csend(pre);
+ setTimeout(function(){$('ct').focus()},50)}
+function cconnect(){var d=cadd('a','Para ligar a IA, cole uma chave da API da Anthropic (console.anthropic.com → API Keys). Ela fica guardada criptografada no banco.');
+ var f=document.createElement('form');f.className='cx';f.innerHTML='<input id="ck" type="password" placeholder="sk-ant-..." autocomplete="off"><button class="btn g">Conectar IA</button>';d.appendChild(f);
+ f.onsubmit=function(e){e.preventDefault();call('million_ia_conectar',{p_senha:PW,p_key:$('ck').value}).then(function(){chatOk=null;copen()}).catch(function(){cadd('a t','Não consegui salvar a chave.')})}}
+function csend(t){t=(t||'').trim();if(!t||chatBusy)return;if(!chatOk){cadd('a t','Conecte a IA primeiro.');return}
+ chatBusy=true;cadd('u',t);$('ct').value='';var w=cadd('a t','Analisando os números…');
+ cpost({mensagem:t}).then(function(j){w.remove();if(j.erro){if(j.erro==='ia_desconectada'){chatOk=false;cconnect()}else cadd('a t',j.erro);return}cadd('a',j.resposta);if(j.mudou)loadEx()})
+ .catch(function(){w.remove();cadd('a t','Falha de conexão. Tente de novo.')}).then(function(){chatBusy=false})}
+$('cb').onclick=function(){$('cw').hidden?copen():($('cw').hidden=true)};$('cwx').onclick=function(){$('cw').hidden=true};
+$('cwl').onclick=function(){if(!confirm('Apagar a conversa?'))return;cpost({acao:'limpar'}).then(function(){$('cms').innerHTML='';cadd('a','Conversa limpa.')})};
+$('cf').onsubmit=function(e){e.preventDefault();csend($('ct').value)};
+$('ct').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();csend(this.value)}});
+$('cqs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)copen(b.textContent)});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-ask]');if(!b)return;e.preventDefault();var x=((EX&&EX.sugestoes)||[]).find(function(s){return s.id==b.dataset.ask});if(x)copen('Sobre "'+x.titulo+'" (#'+x.id+'): por que isso e como executar?')});
 addEventListener('resize',function(){if(DATA){chart(DATA);heat(false)}});
 if(PW)load();else $('login').hidden=false;
 clearInterval(timer);timer=setInterval(function(){if(PW&&!document.hidden)load()},60000);
