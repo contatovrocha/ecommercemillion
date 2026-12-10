@@ -3,7 +3,7 @@
    (DATA e EX), aplica as regras do cérebro (tabela em_cerebro) e aprende com as correções. */
 (function () {
   'use strict';
-  var BR = [], HIST = [], corrigindo = null, ultimaPergunta = '';
+  var BR = [], TOTAL = 0, HIST = [], corrigindo = null, ultimaPergunta = '';
   var STOP = {};
   'que qual quais como esta estao esse essa isso aqui para pra por com sem uma uns umas dos das nos nas mais menos muito pouco sobre minha meu meus minhas voce vc ele ela tem ter ser foi vai vou seu sua tudo todo toda qualquer algum alguma quando onde porque porq pq entao agora hoje'.split(' ').forEach(function (w) { STOP[w] = 1; });
   var KEEP_HOJE = { hoje: 1, ontem: 1, agora: 1, onde: 1, porque: 1, quando: 1 };
@@ -224,23 +224,103 @@
     var g = glossario(qn); if (g) return { txt: g.resposta };
     // 4) criativo específico
     var cm = c.ok && criMatch(qn, c);
-    if (cm && !has(qn, ['pausar', 'escalar', 'ranking'])) return { txt: '**' + cm.nome + '** ' + c.per + ':\n' + linhaCri(cm) + '\n' + veredito(cm) + semMeta(c) };
+    if (cm && !has(qn, ['pausar', 'escalar', 'ranking'])) return { cri: true, txt: '**' + cm.nome + '** ' + c.per + ':\n' + linhaCri(cm) + '\n' + veredito(cm) + semMeta(c) };
     // 5) intenções
     var sc = I.map(function (it) { var s = 0; it.k.forEach(function (w) { if (qn.indexOf(w) >= 0) s += 1 + w.split(' ').length * .5; }); it.q.forEach(function (e) { s += sim(txt, e) * 1.5; }); return { it: it, s: s }; }).sort(function (a, b) { return b.s - a.s; });
     if (sc[0].s >= 1) { if (!c.ok) return { txt: precisaDados(c) }; return { txt: sc[0].it.a(c) + anexos(txt), intent: sc[0].it.id }; }
     // 6) cérebro: princípios e análises por gatilho
     var hit = BR.filter(function (b) { return (b.gatilhos || []).some(function (t) { return qn.indexOf(norm(t)) >= 0; }); });
-    if (hit.length) return { txt: hit.slice(0, 3).map(function (b) { return '**' + (b.titulo || b.pergunta) + '**\n' + b.resposta; }).join('\n\n') };
+    if (hit.length) return { fraca: false, intent: 'cerebro', txt: hit.slice(0, 3).map(function (b) { return '**' + (b.titulo || b.pergunta) + '**\n' + b.resposta; }).join('\n\n') };
     // 7) não entendi: sugere as mais próximas
     var prox = banco().map(function (q) { return [q, sim(txt, q)]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 3).map(function (x) { return x[0]; });
-    return { txt: 'Não tenho essa resposta ainda. Você quis dizer:', sug: prox, ensinar: true };
+    return { txt: 'Não tenho essa resposta ainda. Você quis dizer:', sug: prox, ensinar: true, fraca: true };
   }
   function anexos(txt) {
     var v = BR.filter(function (b) { return (b.origem === 'Victor') && sim(txt, (b.pergunta || '') + ' ' + b.resposta) >= .3; }).slice(0, 2);
     return v.length ? '\n\n' + v.map(function (b) { return '📌 Você me ensinou: ' + b.resposta; }).join('\n') : '';
   }
   function ensinar(tipo, p, r) { return call('million_cerebro_ensinar', { p_senha: PW, p_tipo: tipo, p_pergunta: p, p_resposta: r, p_area: null }).then(carregar); }
-  function carregar() { return call('million_cerebro', { p_senha: PW }).then(function (j) { BR = j || []; renderCerebro(); renderBanco(); }).catch(function () { }); }
+  function carregar() { call('million_cerebro_stats', { p_senha: PW }).then(function (s) { TOTAL = s.total; var e = $('ccn'); if (e) e.textContent = n(TOTAL); var b = $('cbn'); if (b) b.textContent = n(TOTAL + banco().length); }).catch(function () { }); return call('million_cerebro', { p_senha: PW }).then(function (j) { BR = j || []; renderCerebro(); renderBanco(); }).catch(function () { }); }
+
+
+  /* ---------- IA local no navegador (WebLLM): conversa de verdade, sem API e sem custo ---------- */
+  var WL = 'https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.88/+esm';
+  var LLM = { eng: null, st: 'off', model: null, conv: [] };
+  function modeloIdeal() { var fraco = (navigator.deviceMemory && navigator.deviceMemory <= 4) || /Android|iPhone|iPad/i.test(navigator.userAgent); return fraco ? 'Qwen2.5-1.5B-Instruct-q4f16_1-MLC' : 'Qwen2.5-3B-Instruct-q4f16_1-MLC'; }
+  function iaStatus(t) { var e = $('cia'); if (e) e.innerHTML = t; }
+  function iaLigar(auto) {
+    if (LLM.st === 'on' || LLM.st === 'carregando') return Promise.resolve();
+    if (!navigator.gpu) { iaStatus('IA local indisponível neste navegador (precisa de WebGPU: Chrome ou Edge atualizados no computador). Usando o modo rápido.'); LLM.st = 'sem'; return Promise.resolve(); }
+    LLM.st = 'carregando'; LLM.model = modeloIdeal();
+    iaStatus('<div class="pb"><i id="cpb" style="width:2%"></i></div><span id="cpt">Preparando a IA local…</span>');
+    return import(WL).then(function (w) {
+      return w.CreateMLCEngine(LLM.model, { initProgressCallback: function (r) { var b = $('cpb'), t = $('cpt'); if (b) b.style.width = Math.max(2, Math.round((r.progress || 0) * 100)) + '%'; if (t) t.textContent = (r.progress < 1 ? 'Baixando o cérebro de IA (só na primeira vez)… ' : 'Ligando… ') + Math.round((r.progress || 0) * 100) + '%'; } });
+    }).then(function (eng) { LLM.eng = eng; LLM.st = 'on'; try { localStorage.setItem('em_ia', '1'); } catch (e) { } iaStatus('🟢 IA local ligada · conversa livre, sem custo'); if (!auto) add('a', md('Pronto, agora eu converso de verdade. Pode falar comigo como falaria com um sócio: eu leio os números ao vivo e lembro do que conversamos.')); })
+      .catch(function (e) { LLM.st = 'erro'; iaStatus('Não consegui ligar a IA local (' + esc(String(e && e.message || e).slice(0, 80)) + '). Usando o modo rápido. <button class="lk" id="ciar">Tentar de novo</button>'); });
+  }
+  function contexto(c) {
+    if (!c.ok) return 'Números ainda carregando.';
+    var L = [];
+    L.push('Período selecionado: ' + c.per + '. Visitas: ' + c.vis + '. Leads: ' + c.leads + ' (qualificados: ' + c.nq + '). Conversão da página: ' + f1(c.conv) + '. Parciais: ' + c.parciais.length + '.');
+    L.push('Hoje: ' + c.hoje + ' leads (' + c.hojeQ + ' qualificados). Ontem: ' + c.ontem + ' (' + c.ontemQ + ' qualificados).');
+    L.push('Funil: rolam 50% ' + f1(c.sc50) + ' (meta 40%), clicam no botão ' + f1(c.cta) + ' (meta 15%), abrem formulário ' + f1(c.fs) + ' (meta 10%), formulário→lead ' + f1(c.fl) + ' (meta 60%).');
+    L.push(c.metaOn ? 'Meta Ads: investido ' + R(c.sp) + ', CPM ' + (c.cpm ? R(c.cpm) : '—') + ', CTR ' + f1(c.ctr) + ', custo por lead ' + (c.cpl ? R(c.cpl) : '—') + ', custo por qualificado ' + (c.cplq ? R(c.cplq) : '—') + '.' : 'Meta Ads NÃO conectada (sem investimento, CPM, CTR e custo por lead).');
+    L.push('Lacunas (vermelho): ' + (c.ruins.map(function (x) { return x.nome + ' ' + x.val + ' (' + x.meta + ')'; }).join('; ') || 'nenhuma') + '.');
+    L.push('Criativos: ' + (c.cri.slice().sort(function (a, b) { return b.q - a.q || b.leads - a.leads; }).slice(0, 8).map(function (m) { return m.nome + ': ' + m.vis + ' visitas, ' + m.leads + ' leads, ' + m.q + ' qualificados' + (m.spend ? ', ' + R(m.spend) : ''); }).join('; ') || 'nenhum') + '.');
+    L.push('Plano do dia em aberto: ' + (c.plano.slice(0, 10).map(function (s) { return '#' + s.id + ' [' + s.tipo + (s.prazo ? ', ' + s.prazo : '') + '] ' + s.titulo; }).join('; ') || 'vazio') + '.');
+    return L.join('\n');
+  }
+  function sistema(c, calc, hits) {
+    var regras = BR.filter(function (b) { return b.tipo === 'principio' || b.tipo === 'licao' || b.tipo === 'correcao'; }).slice(0, 24).map(function (b) { return '- ' + (b.titulo ? b.titulo + ': ' : (b.pergunta ? 'Quando perguntarem "' + b.pergunta + '": ' : '')) + b.resposta.slice(0, 220); }).join('\n');
+    return 'Você é o Estrategista Digital do E-commerce Million (mentoria Método DGE para vendedores de Mercado Livre e Shopee). Conversa com o Victor, dono do negócio, como um sócio de performance: direto, natural, em português do Brasil correto, frases curtas, sem enrolação.\n' +
+      'Responda em no máximo 6 frases (ou lista curta). Use só os números abaixo; se faltar dado, diga o que falta. Nunca invente número. Quando fizer sentido, termine com uma pergunta ou próximo passo.\n' +
+      'Regra de ouro: lead bom é lead QUALIFICADO (já fatura). Nunca recomende escalar criativo por volume de leads.\n' +
+      'Metas: 60 leads/dia, 70% qualificados, conversão 5%, CPM até R$ 70, CTR 1%, custo por lead até R$ 30, por qualificado até R$ 60, 8 agendamentos por SDR por dia.\n\n' +
+      'REGRAS DO VICTOR:\n' + regras + '\n\nNÚMEROS AO VIVO DO PAINEL:\n' + contexto(c) +
+      (calc ? '\n\nCÁLCULO DO SISTEMA PARA ESTA PERGUNTA (confiável, use como base):\n' + calc.replace(/\*\*|_/g, '').slice(0, 1200) : '') +
+      (hits && hits.length ? '\n\nCONHECIMENTO DO CÉREBRO RELACIONADO:\n' + hits.slice(0, 4).map(function (h) { return '- ' + (h.pergunta || h.titulo || '') + ': ' + String(h.resposta).slice(0, 300); }).join('\n') : '');
+  }
+  /* Trava de fidelidade: todo número que a IA escrever tem que existir no painel/cérebro. */
+  function nums(t) { var o = []; String(t).replace(/\d+(?:[.,]\d+)*/g, function (m) { var a = parseFloat(m.replace(/\./g, '').replace(',', '.')), b = parseFloat(m.replace(/,/g, '')); if (!isNaN(a)) o.push(a); if (!isNaN(b) && b !== a) o.push(b); return m; }); return o; }
+  function confere(out, fonte) {
+    var ok = nums(fonte), ruins = [];
+    String(out).replace(/\d+(?:[.,]\d+)*/g, function (m) {
+      var a = parseFloat(m.replace(/\./g, '').replace(',', '.')), b = parseFloat(m.replace(/,/g, ''));
+      if (a <= 3) return m;
+      var hit = ok.some(function (x) { return Math.abs(x - a) <= Math.max(0.051, Math.abs(x) * 0.005) || Math.abs(x - b) <= Math.max(0.051, Math.abs(x) * 0.005); });
+      if (!hit) ruins.push(m); return m;
+    });
+    return ruins;
+  }
+  function gerar(msgs, bub, temp) {
+    var out = '';
+    return LLM.eng.chat.completions.create({ messages: msgs, stream: true, temperature: temp, max_tokens: 450 }).then(function (it) {
+      return (async function () { for await (const ch of it) { var d = ch.choices && ch.choices[0] && ch.choices[0].delta && ch.choices[0].delta.content; if (d) { out += d; bub.innerHTML = md(out); $('cms').scrollTop = 1e9; } } return out.trim(); })();
+    });
+  }
+  function iaResponder(t, calc) {
+    var c = ctx(), bub = add('a', '<span class="dots">pensando</span>', t), out = '', selo = '', fonte = '', msgs;
+    if (!calc) { var rr = responder(t); if (!rr.fraca && !rr.acao) calc = rr.txt; }
+    return buscar(t, 4).then(function (hits) {
+      var sys = sistema(c, calc, hits); fonte = sys + '\n' + t + '\n' + LLM.conv.map(function (m) { return m.content; }).join('\n');
+      msgs = [{ role: 'system', content: sys }].concat(LLM.conv.slice(-8)).concat([{ role: 'user', content: t }]);
+      return gerar(msgs, bub, 0.2);
+    }).then(function (o) {
+      out = o; var r1 = confere(out, fonte);
+      if (!r1.length) return;
+      bub.innerHTML = '<span class="dots">conferindo os números</span>';
+      msgs[0] = { role: 'system', content: msgs[0].content + '\n\nATENÇÃO: sua resposta anterior trouxe números que não existem no painel (' + r1.join(', ') + '). Responda de novo usando SOMENTE números copiados exatamente dos dados acima.' };
+      return gerar(msgs, bub, 0).then(function (o2) {
+        if (!confere(o2, fonte).length) { out = o2; return; }
+        out = (calc || 'Não tenho esse número no painel.') ; selo = 'calc';
+      });
+    }).then(function () {
+      out = out || 'Não consegui formular agora. Pode perguntar de outro jeito?';
+      bub.innerHTML = md(out) + '<div class="ok">' + (selo === 'calc' ? '🔒 resposta calculada direto do painel' : '✔ números conferidos com o painel') + '</div>'; var f = document.createElement('div'); f.className = 'fb'; f.dataset.q = t; f.innerHTML = '<button data-fb="ok">👍</button><button data-fb="fix">✏️ corrigir</button>'; bub.appendChild(f);
+      LLM.conv.push({ role: 'user', content: t }, { role: 'assistant', content: out }); HIST.push(['a', out]); salvarHist();
+    }).catch(function () { bub.innerHTML = md(calc || 'A IA local falhou nesta resposta. Tente de novo.'); });
+  }
+  function buscar(q, lim) { return call('million_cerebro_buscar', { p_senha: PW, p_q: q, p_lim: lim || 6, p_area: null }).catch(function () { return []; }); }
 
   /* ---------- Banco de perguntas (gera combinações com os dados reais) ---------- */
   function banco() {
@@ -272,6 +352,8 @@
     }
     ultimaPergunta = t;
     var r = responder(t);
+    if (!r.acao && LLM.st === 'on') { iaResponder(t, r.intent || r.cri ? r.txt : null); chips(); return; }
+    if (!r.acao && r.fraca) { var w0 = add('a t', 'Procurando no cérebro…'); buscar(t, 4).then(function (h) { w0.remove(); if (h.length) { var top = h[0], d0 = add('a', md('**' + (top.pergunta || top.titulo) + '**\n' + top.resposta), t); HIST.push(['a', top.resposta]); if (h.length > 1) { var s0 = document.createElement('div'); s0.className = 'qs in-msg'; h.slice(1, 4).forEach(function (x) { var b = document.createElement('button'); b.textContent = x.pergunta || x.titulo; s0.appendChild(b); }); d0.appendChild(s0); } } else { var d1 = add('a', md(r.txt), t); if (r.sug) { var s1 = document.createElement('div'); s1.className = 'qs in-msg'; r.sug.forEach(function (q) { var b = document.createElement('button'); b.textContent = q; s1.appendChild(b); }); d1.appendChild(s1); } HIST.push(['a', r.txt]); } salvarHist(); }); return; }
     if (r.acao) { var w = add('a t', 'Fazendo…'); r.acao().then(function (m) { w.remove(); add('a', md(m)); HIST.push(['a', m]); salvarHist(); }).catch(function () { w.remove(); add('a t', 'Não consegui salvar. Tente de novo.'); }); return; }
     var d = add('a', md(r.txt), t); HIST.push(['a', r.txt]);
     if (r.sug && r.sug.length) { var s = document.createElement('div'); s.className = 'qs in-msg'; r.sug.forEach(function (q) { var b = document.createElement('button'); b.textContent = q; s.appendChild(b); }); d.appendChild(s); }
@@ -290,13 +372,16 @@
   }
   function renderBanco() {
     if (!$('cbk')) return; var B = banco(), f = norm($('cbf').value);
-    $('cbn').textContent = n(B.length);
-    $('cbl').innerHTML = B.filter(function (q) { return !f || norm(q).indexOf(f) >= 0; }).map(function (q) { return '<button>' + esc(q) + '</button>'; }).join('');
+    $('cbn').textContent = n(TOTAL + B.length);
+    var loc = B.filter(function (q) { return !f || norm(q).indexOf(f) >= 0; });
+    $('cbl').innerHTML = loc.slice(0, 80).map(function (q) { return '<button>' + esc(q) + '</button>'; }).join('');
+    if (f.length >= 3) { var token = f; buscar(f, 40).then(function (h) { if (norm($('cbf').value) !== token) return; $('cbl').innerHTML += h.filter(function (x) { return x.pergunta; }).map(function (x) { return '<button>' + esc(x.pergunta) + '</button>'; }).join(''); }); }
+    else if (!f) $('cbl').innerHTML += '<div class="note" style="padding:6px 2px">+ ' + n(TOTAL) + ' conhecimentos no cérebro: digite um assunto acima (ex.: shopee, gancho, objeção, frete).</div>';
   }
   function renderCerebro() {
     if (!$('ccb')) return;
     var grp = { principio: '⚖️ Regras da casa', licao: '🧠 Lições que você ensinou', correcao: '✏️ Correções suas', analise: '📊 Análises que fizemos', qa: '📚 Conhecimento' };
-    $('ccn').textContent = BR.length;
+    $('ccn').textContent = n(TOTAL || BR.length);
     $('ccb').innerHTML = Object.keys(grp).map(function (t) { var L = BR.filter(function (b) { return b.tipo === t; }); if (!L.length) return ''; return '<h4>' + grp[t] + ' <small>' + L.length + '</small></h4>' + L.map(function (b) { return '<div class="cc"><b>' + esc(b.titulo || b.pergunta || '') + '</b>' + esc(b.resposta) + (b.origem === 'Victor' ? '<button data-del="' + b.id + '" title="Esquecer">×</button>' : '') + '</div>'; }).join(''); }).join('') + '<div class="note" style="margin-top:12px">Para ensinar: escreva no chat "aprenda: ..." ou clique em ✏️ corrigir abaixo de qualquer resposta.</div>';
   }
   function tab(t) { ['chat', 'banco', 'cer'].forEach(function (x) { $('cw-' + x).hidden = x !== t; }); [].forEach.call(document.querySelectorAll('#cw .tb button'), function (b) { b.classList.toggle('on', b.dataset.t === t); }); if (t === 'banco') renderBanco(); if (t === 'cer') renderCerebro(); }
@@ -305,7 +390,7 @@
     var cw = $('cw');
     cw.innerHTML = '<div class="hd"><div><b>Estrategista Digital</b><small>cérebro E-commerce Million · lê os números ao vivo</small></div><button class="cl" id="cwl">Limpar</button><button class="x" id="cwx" aria-label="Fechar">×</button></div>' +
       '<div class="tb"><button data-t="chat" class="on">💬 Chat</button><button data-t="banco">📚 Perguntas <span id="cbn">0</span></button><button data-t="cer">🧠 Cérebro <span id="ccn">0</span></button></div>' +
-      '<div id="cw-chat" class="pn"><div class="ms" id="cms"></div><div class="qs" id="cqs"></div><form class="in" id="cf"><textarea id="ct" placeholder="Pergunte ou ensine algo…"></textarea><button aria-label="Enviar">➤</button></form></div>' +
+      '<div id="cw-chat" class="pn"><div class="ia" id="cia"></div><div class="ms" id="cms"></div><div class="qs" id="cqs"></div><form class="in" id="cf"><textarea id="ct" placeholder="Pergunte ou ensine algo…"></textarea><button aria-label="Enviar">➤</button></form></div>' +
       '<div id="cw-banco" class="pn" hidden><div id="cbk"><input id="cbf" placeholder="Filtrar perguntas…"><div id="cbl" class="bl"></div></div></div>' +
       '<div id="cw-cer" class="pn" hidden><div id="ccb" class="bl"></div></div>';
     $('cb').childNodes[0].nodeValue = 'EM'; var sp = $('cb').querySelector('span'); if (sp) sp.textContent = 'Estrategista Digital';
@@ -316,6 +401,7 @@
     cw.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       if (b.dataset.t) return tab(b.dataset.t);
+      if (b.id === 'cial' || b.id === 'ciar') { LLM.st = 'off'; return iaLigar(false); }
       if (b.dataset.fb === 'fix') { corrigindo = b.parentNode.dataset.q; add('a t', 'Qual seria a resposta certa para "' + esc(corrigindo) + '"? Escreva abaixo que eu guardo no cérebro.'); $('ct').focus(); return; }
       if (b.dataset.fb === 'ok') { b.parentNode.innerHTML = '<span class="note">Valeu 👊</span>'; return; }
       if (b.dataset.del) { if (confirm('Esquecer este item?')) call('million_cerebro_apagar', { p_senha: PW, p_id: +b.dataset.del }).then(carregar); return; }
@@ -328,6 +414,7 @@
   function boasVindas() { var c = ctx(); add('a', md('Oi! Sou o **Estrategista Digital**. Leio os números do painel ao vivo e aplico as nossas regras.' + (c.ok && c.ruins[0] ? '\n\nHoje a maior lacuna é **' + c.ruins[0].nome + '** (' + c.ruins[0].val + ', ' + c.ruins[0].meta + ').' : '') + '\n\nPergunte qualquer coisa ou veja 📚 Perguntas.')); chips(); }
   function abrir(pre) {
     var cw = $('cw'); cw.hidden = false; var sp = $('cb').querySelector('span'); if (sp) sp.style.display = 'none';
+    if (LLM.st === 'off') { var on = false; try { on = localStorage.getItem('em_ia') === '1'; } catch (e) { } if (on) iaLigar(true); else iaStatus(navigator.gpu ? '⚡ Modo rápido. <button class="lk" id="cial">Ligar IA local (conversa livre, grátis)</button>' : '⚡ Modo rápido (IA local precisa de Chrome ou Edge no computador).'); }
     if (!$('cms').childNodes.length) {
       try { HIST = JSON.parse(localStorage.getItem('em_estrategista') || '[]'); } catch (e) { HIST = []; }
       if (HIST.length) HIST.forEach(function (h) { add(h[0], h[0] === 'u' ? esc(h[1]) : md(h[1])); }); else boasVindas();
