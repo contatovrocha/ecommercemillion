@@ -384,7 +384,7 @@ function applyCfg(){var f=isFora();document.getElementById('cRota').classList.to
   document.getElementById('foraPct').textContent=pc;document.getElementById('foraTxt').textContent='seg a sex após '+CFG.fim_semana+' · sábado após '+CFG.fim_sabado+' · antes das '+CFG.inicio+(CFG.domingo_fora?' · domingo':'')}
 setInterval(applyCfg,30000);
 /* Razor: regras de remuneração (padrões; config/razor sobrescreve) e cards de SDR e closer */
-var RZ={sdrs:['Vinícius Soares','Taís Braz'],closers:['zayko'],nomes:{zayko:'Zayko Felix',vinicius:'Vinícius Soares'},closer_base:2300,closer_bonus:[0,150,250,700],closer_comissao:0.01,sdr_base:1950,sdr_escada:[.25,.4,.6,.8],sdr_bonus:[0,100,200,500],sdr_extra:10},RZD={sdr:[],clo:[]};
+var RZ={sdrs:['Vinícius Soares','Taís Braz'],closers:['zayko','tais'],nomes:{zayko:'Zayko Felix',tais:'Taís Braz',vinicius:'Vinícius Soares'},closer_base:2300,closer_bonus:[0,150,250,700],closer_comissao:0.01,sdr_base:1950,sdr_escada:[.25,.4,.6,.8],sdr_bonus:[0,100,200,500],sdr_extra:10},RZD={sdr:[],clo:[]};
 function rzPct(x){return (x*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%'}
 function renderRazor(){var M=TEAMS.million.metas,sum=function(a,n){var t=0;for(var i=0;i<n;i++)t+=a[i]||0;return t};
   var sb=document.getElementById('rzSdr'),cb=document.getElementById('rzClo'),sig=JSON.stringify([RZD,RZ,M]);if(sb.dataset.k===sig)return;sb.dataset.k=sig;
