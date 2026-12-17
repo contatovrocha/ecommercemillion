@@ -294,7 +294,7 @@ var CFG={inicio:'08:00',fim_semana:'18:00',fim_sabado:'12:00',domingo_fora:true,
 var NOMES=['ROIA','ROIA Bronze','PRO Silver','PRO Gold'],MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 var now=new Date(),mk=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
 document.getElementById('mesLbl').textContent=MES[now.getMonth()]+' de '+now.getFullYear();
-var VAL={rota:0,million:0},ROTA={vend:null,em:null,fonte:''},db=null,canWrite=false;
+var VAL={rota:0,million:0},ROTA={vend:null,em:null,fonte:''},db=null,canWrite=false,ACUM_DESDE='2026-11',MILM=0,MILP={},milPrev=function(){var t=0;for(var k in MILP)t+=MILP[k];return t};
 var brl=function(v){return 'R$ '+Math.round(v).toLocaleString('pt-BR')};
 var k=function(v){return v>=1000?(v/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+'K':String(v)};
 function fit(){var mob=innerWidth<900||innerWidth<innerHeight*0.9;document.documentElement.classList.toggle('mob',mob);var st=document.getElementById('stage');if(mob){st.style.transform='';return}var s=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform='translate(-50%,-50%) scale('+s+')'}
@@ -458,7 +458,9 @@ render();setTimeout(function(){startAnim(render)},2500);
   db.doc('config/razor').onSnapshot(function(s){var o=s.exists?s.data():null;if(o){RZ=Object.assign({},RZ,o);renderRazor();applyCfg()}});
   db.doc('config/apex').onSnapshot(function(s){var o=s.exists?s.data():null;if(o){CFG=Object.assign({},CFG,o);applyCfg()}});
   if(canWrite&&!window.__PUBLICO)document.getElementById('cfgB').hidden=false;
-  db.doc('placar/'+mk).onSnapshot(function(s){var o=s.exists?s.data():{};onPlacar(o);VAL.rota=+o.rota||0;VAL.million=+o.million||0;checkMetas();setTimeout(function(){startAnim(render)},0);ROTA.vend=o.rota_vendedores&&typeof o.rota_vendedores==='object'?o.rota_vendedores:null;ROTA.em=typeof o.rota_atualizado==='string'?o.rota_atualizado:null;ROTA.fonte=o.rota_fonte==='planilha'||o.rota_fonte==='sistema'?o.rota_fonte:'';render()},function(){});
+  /* Million: acumula a campanha desde ACUM_DESDE (meses anteriores somados ao mês atual) */
+  (function(){var y=+ACUM_DESDE.slice(0,4),m=+ACUM_DESDE.slice(5,7);while(true){var k=y+'-'+String(m).padStart(2,'0');if(k>=mk)break;(function(k){db.doc('placar/'+k).onSnapshot(function(s){var o=s.exists?s.data():{};MILP[k]=+o.million||0;VAL.million=MILM+milPrev();checkMetas();setTimeout(function(){startAnim(render)},0)},function(){})})(k);m++;if(m>12){m=1;y++}}})();
+  db.doc('placar/'+mk).onSnapshot(function(s){var o=s.exists?s.data():{};onPlacar(o);VAL.rota=+o.rota||0;MILM=+o.million||0;VAL.million=MILM+milPrev();checkMetas();setTimeout(function(){startAnim(render)},0);ROTA.vend=o.rota_vendedores&&typeof o.rota_vendedores==='object'?o.rota_vendedores:null;ROTA.em=typeof o.rota_atualizado==='string'?o.rota_atualizado:null;ROTA.fonte=o.rota_fonte==='planilha'||o.rota_fonte==='sistema'?o.rota_fonte:'';render()},function(){});
 })();
 })();
 </script>
