@@ -440,7 +440,7 @@ var METAS=[{n:'ROIA',v:50000},{n:'ROIA Bronze',v:130000},{n:'PRO Silver',v:25000
 var RATES=[200/300,120/200,80/120,55/80,22/55];
 var PRODUTOS=[{id:'treinamento',nome:'Treinamento',valor:2500},{id:'mentoria',nome:'Mentoria em grupo',valor:11290},{id:'consultoria',nome:'Consultoria',valor:57800},{id:'consultoria98',nome:'Consultoria',valor:98000}];
 function prodLabel(p){return p.nome+' · R$ '+p.valor.toLocaleString('pt-BR')}
-var VENDEDORES=[{id:'zayko',nome:'Zayko Felix'},{id:'tais',nome:'Taís Braz'},{id:'vinicius',nome:'Vinícius Soares'}];
+var VENDEDORES=[{id:'zayko',nome:'Zayko Felix'},{id:'tais',nome:'Taís Braz'},{id:'vinicius',nome:'Vinícius Soares'},{id:'fabricio',nome:'Fabrício Leitão'}];
 function vendNome(id){var v=VENDEDORES.filter(function(x){return x.id===id})[0];return v?v.nome:'—'}
 var TEAM=[{id:'sdr_vinicius',nome:'Vinícius Soares',papel:'sdr'},{id:'sdr_tais',nome:'Taís Braz',papel:'sdr'},{id:'closer_zayko',nome:'Zayko Felix',papel:'closer'},{id:'closer_tais',nome:'Taís Braz',papel:'closer'}],RANK={},LIG=[];
 var sel=1,FMW=2,SALES=[],LEADS={},db=null,ticketTouched=false;
